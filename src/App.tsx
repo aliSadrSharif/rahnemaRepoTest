@@ -1,8 +1,9 @@
+import Signup from "./components/Signup";
+
 function App() {
   return (
     <div>
-      <h1>Hello world</h1>
-      <p>hi</p>
+      <Signup />
     </div>
   );
 }
