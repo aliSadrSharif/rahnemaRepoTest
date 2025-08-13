@@ -2,7 +2,7 @@ import SignupAndLogin from "./components/SignupAndLogin";
 
 function App() {
   return (
-    <div>
+    <div dir="rtl">
       <SignupAndLogin />
     </div>
   );
