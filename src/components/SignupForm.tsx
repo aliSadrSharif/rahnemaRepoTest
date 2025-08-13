@@ -1,6 +1,6 @@
 import { Button } from "./ui/button";
 
-function Signup() {
+function SignupForm() {
   return (
     <div className="h-screen w-screen sm:bg-[url(./assets/public/loginbg.jpg)] bg-cover">
       <Button className="rahnema">Hi</Button>
@@ -9,4 +9,4 @@ function Signup() {
   );
 }
 
-export default Signup;
+export default SignupForm;

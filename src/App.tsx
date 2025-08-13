@@ -1,9 +1,9 @@
-import Signup from "./components/Signup";
+import SignupAndLogin from "./components/SignupAndLogin";
 
 function App() {
   return (
     <div>
-      <Signup />
+      <SignupAndLogin />
     </div>
   );
 }
