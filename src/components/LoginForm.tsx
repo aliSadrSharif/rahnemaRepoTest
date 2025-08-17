@@ -72,7 +72,7 @@ function LoginForm() {
           className="flex flex-col gap-6 "
           onSubmit={handleSubmit(onSubmit)}
         >
-          <p className="text-sm/6 font-light font-[Iran-SanS] flex items-center ">
+          <p className="text-sm/6 flex items-center ">
             به کالج گرام خوش آمدید. برای ورود کافیه نام کاربری/ایمیل و رمز عبور
             خودتون رو وارد کنید:
           </p>
@@ -96,14 +96,14 @@ function LoginForm() {
                 {...register("emailOrUsername")}
                 type="text"
                 placeholder="نام کاربری یا ایمیل"
-                className="flex placeholder:font-[Iran-Sans] placeholder:font-light placeholder:text-[12px] placeholder:space-y-[12px] placeholder:leading-5 ml-2 mr-2 grow"
+                className="flex placeholder:text-[12px] placeholder:space-y-[12px] placeholder:leading-5 ml-2 mr-2 grow"
               />
             </div>
 
             {errors.emailOrUsername && (
               <div className="flex gap-2 mt-[6px]">
                 <img src={errorIcon} className="w-4 h-4 mr-4" />
-                <span className="text-red-500 text-xs/[14px] font-normal font-[Iran-SanS]  items-center">
+                <span className="text-red-500 text-xs/[14px] items-center">
                   {errors.emailOrUsername.message}
                 </span>
               </div>
@@ -128,13 +128,13 @@ function LoginForm() {
                 {...register("password")}
                 type="password"
                 placeholder="رمز عبور"
-                className="flex placeholder:font-[Iran-Sans] placeholder:font-light placeholder:text-[12px] placeholder:space-y-[12px] placeholder:leading-5 ml-2 mr-2 grow"
+                className="flex placeholder:text-[12px] placeholder:space-y-[12px] placeholder:leading-5 ml-2 mr-2 grow"
               />
             </div>
             {errors.password && (
               <div className="flex items-center gap-2 mt-[6px]">
                 <img src={errorIcon} className="w-4 h-4 mr-4 " />
-                <span className="text-red-500  text-xs/[14px] font-normal font-[Iran-SanS]  items-center">
+                <span className="text-red-500  text-xs/[14px] items-center">
                   {errors.password.message}
                 </span>
               </div>
@@ -142,9 +142,7 @@ function LoginForm() {
           </div>
 
           <div className="flex flex-row-reverse justify-end gap-2 items-center">
-            <label className="font-[Iran-Sans] text-xs/5">
-              من به خاطر بسپار
-            </label>
+            <label className="text-xs/5">من به خاطر بسپار</label>
             <input
               {...register("rememberMe")}
               type="checkbox"
@@ -157,9 +155,7 @@ function LoginForm() {
               type="submit"
               className="w-21 bg-[#EA5A69] py-2 px-2 rounded-2xl flex justify-center  "
             >
-              <span className="text-sm/5 font-normal font-[Iran-SanS] flex  text-white ">
-                ورود
-              </span>
+              <span className="text-sm/5 flex  text-white ">ورود</span>
             </button>
           </div>
           {errors.root && (
