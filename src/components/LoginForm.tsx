@@ -13,7 +13,9 @@ import clsx from "clsx";
 const schema = z.object({
   emailOrUsername: z
     .string()
-    .min(5, { message: "فرمت نام کاربری/ایمیل وارد شده صحیح نیست" })
+    .min(5, {
+      message: "وارد کردن نام کاربری یا ایمیل با فرمت مناسب الزامی ست",
+    })
     .refine(
       (value) => {
         const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -26,7 +28,7 @@ const schema = z.object({
     ),
   password: z
     .string()
-    .min(8, { message: "پسورد باید حداقل 8 کارکتر داشته باشد" })
+    .min(8, { message: "وارد کردن رمز عبور با فرمت مناسب الزامی ست" })
     .regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$/, {
       message:
         "باید حداقل 8 حرف و شامل یک عدد، یک حرف بزرگ، یک حرف کوچک و یک کارکتر خاص باشد",
@@ -65,77 +67,79 @@ function LoginForm() {
 
   return (
     <>
-      <div className="flex flex-col my-16 w-80 h-full  ">
+      <div className="flex flex-col mb-16 w-80 h-full mt-12 ">
         <form
           className="flex flex-col gap-6 "
           onSubmit={handleSubmit(onSubmit)}
         >
-          <p className="text-sm/6 font-normal font-[Iran-SanS] flex items-center ">
+          <p className="text-sm/6 font-light font-[Iran-SanS] flex items-center ">
             به کالج گرام خوش آمدید. برای ورود کافیه نام کاربری/ایمیل و رمز عبور
             خودتون رو وارد کنید:
           </p>
+          <div>
+            <div
+              className={clsx(
+                "flex items-center border bg-[#FFFFFF] border-[#A5A5A5] rounded-2xl justify-start px-4 py-2 h-9",
+                {
+                  "border-red-500": errors.emailOrUsername,
+                  "border-[#A5A5A5]": !errors.emailOrUsername,
+                }
+              )}
+            >
+              <img
+                src={gmailVector}
+                alt="Username or Email"
+                className="w-4 h-4 flex justify-center items-center"
+              />
 
-          <div
-            className={clsx(
-              "flex items-center border bg-[#FFFFFF] border-[#A5A5A5] rounded-2xl justify-start px-4 py-2 h-9",
-              {
-                "border-red-500": errors.emailOrUsername,
-                "border-[#A5A5A5]": !errors.emailOrUsername,
-              }
-            )}
-          >
-            <img
-              src={gmailVector}
-              alt="Username or Email"
-              className="w-4 h-4 flex justify-center items-center"
-            />
-
-            <input
-              {...register("emailOrUsername")}
-              type="text"
-              placeholder="نام کاربری یا ایمیل"
-              className="flex placeholder:font-[Iran-Sans] placeholder:font-normal placeholder:text-[12px] placeholder:space-y-[12px] placeholder:leading-5 ml-2 mr-2 grow"
-            />
-          </div>
-
-          {errors.emailOrUsername && (
-            <div className="flex gap-2">
-              <img src={errorIcon} className="w-4 h-4 mr-4" />
-              <span className="text-red-500  text-xs/[14px] font-normal font-[Iran-SanS]  items-center">
-                {errors.emailOrUsername.message}
-              </span>
+              <input
+                {...register("emailOrUsername")}
+                type="text"
+                placeholder="نام کاربری یا ایمیل"
+                className="flex placeholder:font-[Iran-Sans] placeholder:font-light placeholder:text-[12px] placeholder:space-y-[12px] placeholder:leading-5 ml-2 mr-2 grow"
+              />
             </div>
-          )}
 
-          <div
-            className={clsx(
-              "flex items-center border bg-[#FFFFFF] border-[#A5A5A5] rounded-2xl justify-start px-4 py-2 h-9",
-              {
-                "border-red-500": errors.emailOrUsername,
-                "border-[#A5A5A5]": !errors.emailOrUsername,
-              }
+            {errors.emailOrUsername && (
+              <div className="flex gap-2 mt-[6px]">
+                <img src={errorIcon} className="w-4 h-4 mr-4" />
+                <span className="text-red-500 text-xs/[14px] font-normal font-[Iran-SanS]  items-center">
+                  {errors.emailOrUsername.message}
+                </span>
+              </div>
             )}
-          >
-            <img
-              src={passwordIcon}
-              alt="Password"
-              className="w-4 h-4 flex justify-center items-center"
-            />
-            <input
-              {...register("password")}
-              type="password"
-              placeholder="رمز عبور"
-              className="flex placeholder:font-[Iran-Sans] placeholder:font-normal placeholder:text-[12px] placeholder:space-y-[12px] placeholder:leading-5 ml-2 mr-2 grow"
-            />
           </div>
-          {errors.password && (
-            <div className="flex items-center gap-2">
-              <img src={errorIcon} className="w-4 h-4 mr-4 " />
-              <span className="text-red-500  text-xs/[14px] font-normal font-[Iran-SanS]  items-center">
-                {errors.password.message}
-              </span>
+          <div>
+            <div
+              className={clsx(
+                "flex items-center border bg-[#FFFFFF] border-[#A5A5A5] rounded-2xl justify-start px-4 py-2 h-9",
+                {
+                  "border-red-500": errors.emailOrUsername,
+                  "border-[#A5A5A5]": !errors.emailOrUsername,
+                }
+              )}
+            >
+              <img
+                src={passwordIcon}
+                alt="Password"
+                className="w-4 h-4 flex justify-center items-center"
+              />
+              <input
+                {...register("password")}
+                type="password"
+                placeholder="رمز عبور"
+                className="flex placeholder:font-[Iran-Sans] placeholder:font-light placeholder:text-[12px] placeholder:space-y-[12px] placeholder:leading-5 ml-2 mr-2 grow"
+              />
             </div>
-          )}
+            {errors.password && (
+              <div className="flex items-center gap-2 mt-[6px]">
+                <img src={errorIcon} className="w-4 h-4 mr-4 " />
+                <span className="text-red-500  text-xs/[14px] font-normal font-[Iran-SanS]  items-center">
+                  {errors.password.message}
+                </span>
+              </div>
+            )}
+          </div>
 
           <div className="flex flex-row-reverse justify-end gap-2 items-center">
             <label className="font-[Iran-Sans] text-xs/5">
