@@ -1,6 +1,6 @@
-import gmailVector from "../assets/Icons/gmail.svg";
-import passwordIcon from "../assets/Icons/passwordIcon.svg";
-import errorIcon from "../assets/Icons/errorIcon.svg";
+import gmailVector from "../assets/Images/gmail.svg";
+import passwordIcon from "../assets/Images/passwordIcon.svg";
+import errorIcon from "../assets/Images/errorIcon.svg";
 
 import ForgetAndRegister from "../components/Login/ForgetAndRegister";
 
@@ -45,7 +45,7 @@ function LoginForm() {
   } = useForm<FormFields>({
     resolver: zodResolver(schema),
     mode: "onBlur",
-  });   
+  });
 
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
     const body = JSON.stringify({
