@@ -41,11 +41,11 @@ function LoginForm() {
     register,
     handleSubmit,
     setError,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<FormFields>({
     resolver: zodResolver(schema),
     mode: "onBlur",
-  });
+  });   
 
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
     const body = JSON.stringify({
