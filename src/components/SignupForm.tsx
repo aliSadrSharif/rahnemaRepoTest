@@ -51,7 +51,6 @@ export default function SignupForm() {
   const [showPwd, setShowPwd] = useState(false);
   const [showPwd2, setShowPwd2] = useState(false);
 
-  //TODO: change any
   const [showError, setShowError] = useState<any>({
     username: false,
     password: false,
@@ -254,7 +253,7 @@ export default function SignupForm() {
                   )}
                 </button>
               </div>
-              {showError.confirmPassword && errors.confirmPassword && (
+              {errors.confirmPassword && (
                 <div className="flex gap-1 mr-2 mt-1">
                   <img src={errorIcon} className="h-4 w-4 text-red-400" />
                   <p className="text-red-400 text-xs">
