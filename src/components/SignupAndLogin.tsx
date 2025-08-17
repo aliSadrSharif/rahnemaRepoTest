@@ -1,18 +1,33 @@
-import logo from "../assets/public/rahLogo.svg";
+import { useState } from "react";
+import LoginForm from "./LoginForm";
+import SignupForm from "./SignupForm";
 
-interface Props {
-  children: React.ReactNode;
-}
-
-function SignupAndLogin({ children }: Props) {
+const SignupAndLogin = () => {
+  const [pageState, setPageState] = useState<"login" | "singup">("login");
   return (
-    <div className='h-screen w-screen sm:bg-[url(./assets/public/loginbg.jpg)] bg-cover flex justify-center'>
-      <div className='bg-[#f5f5f5] m-auto h-screen sm:w-[400px] w-screen sm:h-9/12 sm:rounded-3xl shadow-[5px_5px_45px_0px_#00000080] flex flex-col items-center gap-6'>
-        <img src={logo} alt='logo' className='w-20 h-auto mt-8' />
-        {children}
+    <div className="flex flex-col">
+      <div className="flex gap-6 z-10 justify-center">
+        <h1
+          onClick={() => {
+            setPageState("singup");
+          }}
+        >
+          ثبت نام
+        </h1>
+        <span>|</span>
+        <h1
+          onClick={() => {
+            setPageState("login");
+          }}
+        >
+          ورود
+        </h1>
+      </div>
+      <div className="w-full h-full sm:rounded-b-3xl">
+        {pageState === "login" ? <LoginForm /> : <SignupForm />}
       </div>
     </div>
   );
-}
+};
 
 export default SignupAndLogin;

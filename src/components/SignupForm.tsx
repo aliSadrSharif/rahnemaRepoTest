@@ -89,28 +89,28 @@ export default function SignupForm() {
   };
 
   return (
-    <div className=' w-full grid place-items-center mt-[-35px]'>
-      <Card className='w-full rounded-b-4xl h-full max-w-md bg-[#f5f5f5] border-none shadow-none'>
+    <div className=" w-full grid place-items-center">
+      <Card className="w-full rounded-b-4xl h-full max-w-md bg-[#f5f5f5] border-none shadow-none">
         <CardHeader>
-          <CardTitle className='text-sm font-light text-center'>
+          <CardTitle className="text-sm font-light text-center">
             برای ثبت‌نام کافیه نام کاربری، ایمیل و یک رمز عبور وارد کنید:
           </CardTitle>
         </CardHeader>
         <CardContent>
           <form
             onSubmit={onSubmit}
-            className='sm:space-y-4 space-y-5 w-full flex flex-col items-center'
+            className="sm:space-y-4 space-y-5 w-full flex flex-col items-center"
           >
-            <div className='w-10/12'>
-              <Label htmlFor='username' className='flex items-center'></Label>
+            <div className="w-10/12">
+              <Label htmlFor="username" className="flex items-center"></Label>
               <Input
-                id='username'
-                name='username'
-                placeholder='نام کاربری'
+                id="username"
+                name="username"
+                placeholder="نام کاربری"
                 value={username}
                 onChange={onChange}
-                className='placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500'
-                autoComplete='username'
+                className="placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500"
+                autoComplete="username"
                 onBlur={() => {
                   setShowError({
                     ...showError,
@@ -119,23 +119,23 @@ export default function SignupForm() {
                 }}
               />
               {showError.username && errors.username && (
-                <p className='text-red-400 text-xs'>{errors.username}</p>
+                <p className="text-red-400 text-xs">{errors.username}</p>
               )}
             </div>
-            <div className='w-10/12'>
+            <div className="w-10/12">
               <Label
-                htmlFor='email'
-                className='flex items-center gap-2'
+                htmlFor="email"
+                className="flex items-center gap-2"
               ></Label>
               <Input
-                id='email'
-                name='email'
-                type='email'
-                placeholder='ایمیل'
+                id="email"
+                name="email"
+                type="email"
+                placeholder="ایمیل"
                 value={email}
                 onChange={onChange}
-                className='placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500'
-                autoComplete='email'
+                className="placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500"
+                autoComplete="email"
                 onBlur={() => {
                   setShowError({
                     ...showError,
@@ -144,78 +144,78 @@ export default function SignupForm() {
                 }}
               />
               {showError.email && errors.email && (
-                <p className='text-red-400 text-xs'>{errors.email}</p>
+                <p className="text-red-400 text-xs">{errors.email}</p>
               )}
             </div>
-            <div className='w-10/12'>
+            <div className="w-10/12">
               <Label
-                htmlFor='password'
-                className='flex items-center gap-2'
+                htmlFor="password"
+                className="flex items-center gap-2"
               ></Label>
-              <div className='relative'>
+              <div className="relative">
                 <Input
-                  id='password'
-                  name='password'
+                  id="password"
+                  name="password"
                   type={showPwd ? "text" : "password"}
-                  placeholder='رمز عبور'
+                  placeholder="رمز عبور"
                   value={password}
                   onChange={onChange}
-                  className='placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-8'
-                  autoComplete='new-password'
+                  className="placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-8"
+                  autoComplete="new-password"
                 />
                 <button
-                  type='button'
+                  type="button"
                   onClick={() => setShowPwd((v) => !v)}
-                  className='absolute inset-y-0 right-0 px-3 grid place-items-center text-zinc-400 hover:text-zinc-200'
+                  className="absolute inset-y-0 right-0 px-3 grid place-items-center text-zinc-400 hover:text-zinc-200"
                   aria-label={showPwd ? "مخفی کردن" : "نمایش"}
                 >
                   {showPwd ? (
-                    <EyeOff className='h-4 w-4' />
+                    <EyeOff className="h-4 w-4" />
                   ) : (
-                    <Eye className='h-4 w-4' />
+                    <Eye className="h-4 w-4" />
                   )}
                 </button>
               </div>
               {errors.password && (
-                <p className='text-red-400 text-xs'>{errors.password}</p>
+                <p className="text-red-400 text-xs">{errors.password}</p>
               )}
             </div>
-            <div className='w-10/12'>
+            <div className="w-10/12">
               <Label
-                htmlFor='confirmPassword'
-                className='flex items-center gap-2'
+                htmlFor="confirmPassword"
+                className="flex items-center gap-2"
               ></Label>
-              <div className='relative'>
+              <div className="relative">
                 <Input
-                  id='confirmPassword'
-                  name='confirmPassword'
+                  id="confirmPassword"
+                  name="confirmPassword"
                   type={showPwd2 ? "text" : "password"}
-                  placeholder=' تکرار رمز عبور'
+                  placeholder=" تکرار رمز عبور"
                   value={confirmPassword}
                   onChange={onChange}
-                  className='placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-8'
-                  autoComplete='new-password'
+                  className="placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-8"
+                  autoComplete="new-password"
                 />
                 <button
-                  type='button'
+                  type="button"
                   onClick={() => setShowPwd2((v) => !v)}
-                  className='absolute inset-y-0 right-0 px-3 grid place-items-center text-zinc-400 hover:text-zinc-200'
+                  className="absolute inset-y-0 right-0 px-3 grid place-items-center text-zinc-400 hover:text-zinc-200"
                   aria-label={showPwd2 ? "مخفی کردن" : "نمایش"}
                 >
                   {showPwd2 ? (
-                    <EyeOff className='h-4 w-4' />
+                    <EyeOff className="h-4 w-4" />
                   ) : (
-                    <Eye className='h-4 w-4' />
+                    <Eye className="h-4 w-4" />
                   )}
                 </button>
               </div>
               {errors.confirmPassword && (
-                <p className='text-red-400 text-xs'>{errors.confirmPassword}</p>
+                <p className="text-red-400 text-xs">{errors.confirmPassword}</p>
               )}
             </div>
             <Button
-              type='submit'
-              className='w-3/12 text-sm rounded-full rahnema self-end ml-8 mt-3'
+              type="submit"
+              className="w-3/12 text-sm rounded-full rahnema self-end ml-8 mt-3"
               disabled={!isValid}
             >
               ثبت نام

@@ -1,12 +1,12 @@
+import LayoutFirst from "./components/LayoutFirst";
 import SignupAndLogin from "./components/SignupAndLogin";
-import SignupAndLoginBase from "./components/SignupAndLoginBase";
 
 function App() {
   return (
-    <div dir='rtl'>
-      <SignupAndLogin>
-        <SignupAndLoginBase />
-      </SignupAndLogin>
+    <div dir="rtl">
+      <LayoutFirst>
+        <SignupAndLogin />
+      </LayoutFirst>
     </div>
   );
 }
