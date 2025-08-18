@@ -9,10 +9,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import clsx from "clsx";
 import { Eye, EyeOff, Mail } from "lucide-react";
 import { useState } from "react";
+import { Button } from "./ui/button";
 
 const schema = z.object({
   emailOrUsername: z.union([
-    z.email(),
+    z.email("وارد کردن نام کاربری یا ایمیل با فرمت مناسب الزامی ست"),
     z
       .string()
       .min(5, {
@@ -20,16 +21,6 @@ const schema = z.object({
       })
       .regex(/^[a-zA-Z0-9@_-]+$/),
   ]),
-  // .refine(
-  //   (value) => {
-  //     const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-  //     const isUsername = /^[a-zA-Z0-9@_-]+$/.test(value);
-  //     return isEmail || isUsername;
-  //   },
-  //   {
-  //     message: "فرمت نام کاربری/ایمیل وارد شده صحیح نیست",
-  //   }
-  // )
   password: z
     .string()
     .min(8, { message: "وارد کردن رمز عبور با فرمت مناسب الزامی ست" })
@@ -48,7 +39,7 @@ function LoginForm() {
     register,
     handleSubmit,
     setError,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<FormFields>({
     resolver: zodResolver(schema),
     mode: "onBlur",
@@ -60,7 +51,6 @@ function LoginForm() {
       password: data.password,
     });
     try {
-      // request body : body
       await new Promise((resolve) => setTimeout(resolve, 1000));
       console.log(body);
     } catch (error) {
@@ -72,9 +62,9 @@ function LoginForm() {
 
   return (
     <>
-      <div className="flex flex-col mb-16 w-80 h-full mt-12 ">
+      <div className="flex flex-col mb-16 w-80 h-full mt-6 ">
         <form
-          className="flex flex-col gap-6 "
+          className="flex flex-col gap-3 "
           onSubmit={handleSubmit(onSubmit)}
         >
           <p className="text-sm font-light flex items-center ">
@@ -123,7 +113,7 @@ function LoginForm() {
               <button
                 type="button"
                 onClick={() => setShowPwd((v) => !v)}
-                className=" text-zinc-400 hover:text-zinc-200 "
+                className=" text-zinc-400 hover:text-zinc-200 cursor-pointer"
                 aria-label={showPwd ? "مخفی کردن" : "نمایش"}
               >
                 {showPwd ? (
@@ -154,17 +144,18 @@ function LoginForm() {
             <input
               {...register("rememberMe")}
               type="checkbox"
-              className="rounded w-3 h-3 accent-[#191919] "
+              className="rounded w-3 h-3 accent-primary cursor-pointer"
             />
           </div>
 
           <div className="flex justify-end">
-            <button
+            <Button
               type="submit"
-              className="w-21 bg-[#EA5A69] py-2 px-2 rounded-2xl flex justify-center  "
+              className="w-3/12 text-sm rounded-full self-end"
+              disabled={!isValid}
             >
-              <span className="text-sm/5 flex  text-white ">ورود</span>
-            </button>
+              ورود
+            </Button>
           </div>
           {errors.root && (
             <div className="text-red-500">{errors.root.message}</div>
