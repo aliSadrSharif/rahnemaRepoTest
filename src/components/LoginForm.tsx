@@ -6,39 +6,17 @@ import ForgetAndRegister from "../components/Login/ForgetAndRegister";
 
 import { useForm } from "react-hook-form";
 import type { SubmitHandler } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import clsx from "clsx";
-
-const schema = z.object({
-  emailOrUsername: z
-    .string()
-    .min(5, {
-      message: "وارد کردن نام کاربری یا ایمیل با فرمت مناسب الزامی ست",
-    })
-    .refine(
-      (value) => {
-        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-        const isUsername = /^[a-zA-Z0-9@_-]+$/.test(value);
-        return isEmail || isUsername;
-      },
-      {
-        message: "فرمت نام کاربری/ایمیل وارد شده صحیح نیست",
-      }
-    ),
-  password: z
-    .string()
-    .min(8, { message: "وارد کردن رمز عبور با فرمت مناسب الزامی ست" })
-    .regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$/, {
-      message:
-        "باید حداقل 8 حرف و شامل یک عدد، یک حرف بزرگ، یک حرف کوچک و یک کارکتر خاص باشد",
-    }),
-  rememberMe: z.boolean(),
-});
-
-type FormFields = z.infer<typeof schema>;
-
+import { useMutation } from "@tanstack/react-query";
+import { useState } from "react";
+import type { FormFields, LoginResponse } from "@/Types/Login";
+import { schema } from "../Types/Login";
+import type { LoginInputs } from "@/Types/Login";
+import { email } from "zod";
 function LoginForm() {
+  const [login, setLogin] = useState(false);
+
   const {
     register,
     handleSubmit,
@@ -49,20 +27,38 @@ function LoginForm() {
     mode: "onBlur",
   });
 
-  const onSubmit: SubmitHandler<FormFields> = async (data) => {
-    const body = JSON.stringify({
-      usernameOrEmail: data.emailOrUsername,
-      password: data.password,
+  const { data, isError, isPending, isSuccess, mutate, variables } =
+    useMutation({
+      mutationKey: ["loginMutate"],
+      mutationFn: async ({ emailOrUsername, password }: LoginInputs) => {
+        console.log(JSON.stringify({ emailOrUsername, password }));
+        const res = await fetch("https://localhost:3000/user/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ emailOrUsername, password }),
+        });
+
+        if (!res.ok) {
+          throw new Error(data?.message);
+        }
+        return res.json();
+      },
+      onError: (error: LoginResponse) => {
+        // TODO : handling diffrent types of errors
+        setError("password", {
+          type: "manual",
+          // should front handle the messages or back ?
+          message: error.message,
+        });
+      },
+      onSuccess: (data: LoginResponse) => {
+        // TODO : storing the access token
+        console.log("Access Token:", data.data?.accessToken);
+      },
     });
-    try {
-      // request body : body
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      console.log(body);
-    } catch (error) {
-      setError("root", {
-        message: "رمز عبور اشتباه است.",
-      });
-    }
+
+  const onSubmit: SubmitHandler<FormFields> = (data) => {
+    mutate({ emailOrUsername: data.emailOrUsername, password: data.password });
   };
 
   return (
@@ -77,15 +73,7 @@ function LoginForm() {
             خودتون رو وارد کنید:
           </p>
           <div>
-            <div
-              className={clsx(
-                "flex items-center border bg-[#FFFFFF] border-[#A5A5A5] rounded-2xl justify-start px-4 py-2 h-9",
-                {
-                  "border-red-500": errors.emailOrUsername,
-                  "border-[#A5A5A5]": !errors.emailOrUsername,
-                }
-              )}
-            >
+            <div className="flex items-center border bg-[#FFFFFF] border-[#A5A5A5] rounded-2xl justify-start px-4 py-2 h-9">
               <img
                 src={gmailVector}
                 alt="Username or Email"
@@ -99,23 +87,14 @@ function LoginForm() {
                 className="flex placeholder:font-[Iran-Sans] placeholder:font-light placeholder:text-[12px] placeholder:space-y-[12px] placeholder:leading-5 ml-2 mr-2 grow"
               />
             </div>
-
-            {errors.emailOrUsername && (
-              <div className="flex gap-2 mt-[6px]">
-                <img src={errorIcon} className="w-4 h-4 mr-4" />
-                <span className="text-red-500 text-xs/[14px] font-normal font-[Iran-SanS]  items-center">
-                  {errors.emailOrUsername.message}
-                </span>
-              </div>
-            )}
           </div>
           <div>
             <div
               className={clsx(
                 "flex items-center border bg-[#FFFFFF] border-[#A5A5A5] rounded-2xl justify-start px-4 py-2 h-9",
                 {
-                  "border-red-500": errors.emailOrUsername,
-                  "border-[#A5A5A5]": !errors.emailOrUsername,
+                  "border-red-500": errors.password, /////////should be affective on wrong password
+                  "border-[#A5A5A5]": !errors.password,
                 }
               )}
             >
@@ -165,6 +144,7 @@ function LoginForm() {
           {errors.root && (
             <div className="text-red-500">{errors.root.message}</div>
           )}
+          {/* {isLoading ? <p>...Loading</p> : <></>} */}
           <ForgetAndRegister />
         </form>
       </div>
