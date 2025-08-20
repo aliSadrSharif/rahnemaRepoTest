@@ -9,13 +9,12 @@ import type { SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import clsx from "clsx";
 import { useMutation } from "@tanstack/react-query";
-import { useState } from "react";
+
 import type { FormFields, LoginResponse } from "@/Types/Login";
 import { schema } from "../Types/Login";
 import type { LoginInputs } from "@/Types/Login";
-import { email } from "zod";
+
 function LoginForm() {
-  const [login, setLogin] = useState(false);
 
   const {
     register,
