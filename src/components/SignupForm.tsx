@@ -9,9 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Eye, EyeOff, Mail, User } from "lucide-react";
-import errorIcon from "../assets/Images/errorIcon.svg";
-import clsx from "clsx";
+import { Eye, EyeOff } from "lucide-react";
 
 type State = {
   username: string;
@@ -103,74 +101,50 @@ export default function SignupForm() {
             onSubmit={onSubmit}
             className="sm:space-y-4 space-y-5 w-full flex flex-col items-center"
           >
-            <div className="w-10/12 relative">
+            <div className="w-10/12">
               <Label htmlFor="username" className="flex items-center"></Label>
-              <div className="relative">
-                <User className="w-4 h-4 absolute bottom-[10px] right-2 text-[#D8D8D8]" />
-                <Input
-                  id="username"
-                  name="username"
-                  placeholder="نام کاربری"
-                  value={username}
-                  onChange={onChange}
-                  className={clsx(
-                    "placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-7",
-                    {
-                      "border-red-600": showError.username && errors.username,
-                    }
-                  )}
-                  autoComplete="username"
-                  onBlur={() => {
-                    setShowError({
-                      ...showError,
-                      username: true,
-                    });
-                  }}
-                />
-              </div>
-
+              <Input
+                id="username"
+                name="username"
+                placeholder="نام کاربری"
+                value={username}
+                onChange={onChange}
+                className="placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500"
+                autoComplete="username"
+                onBlur={() => {
+                  setShowError({
+                    ...showError,
+                    username: true,
+                  });
+                }}
+              />
               {showError.username && errors.username && (
-                <div className="flex gap-1 mr-2 mt-1">
-                  <img src={errorIcon} className="h-4 w-4 text-red-400" />
-                  <p className="text-red-400 text-xs">{errors.username}</p>
-                </div>
+                <p className="text-red-400 text-xs">{errors.username}</p>
               )}
             </div>
-            <div className="w-10/12 ">
+            <div className="w-10/12">
               <Label
                 htmlFor="email"
                 className="flex items-center gap-2"
               ></Label>
-              <div className="relative">
-                <Mail className="w-4 h-4 absolute bottom-[10px] right-2 text-[#D8D8D8]" />
-                <Input
-                  id="email"
-                  name="email"
-                  type="email"
-                  placeholder="ایمیل"
-                  value={email}
-                  onChange={onChange}
-                  className={clsx(
-                    "placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-7",
-                    {
-                      "border-red-600": showError.email && errors.email,
-                    }
-                  )}
-                  autoComplete="email"
-                  onBlur={() => {
-                    setShowError({
-                      ...showError,
-                      email: true,
-                    });
-                  }}
-                />
-              </div>
-
+              <Input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="ایمیل"
+                value={email}
+                onChange={onChange}
+                className="placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500"
+                autoComplete="email"
+                onBlur={() => {
+                  setShowError({
+                    ...showError,
+                    email: true,
+                  });
+                }}
+              />
               {showError.email && errors.email && (
-                <div className="flex gap-1 mr-2 mt-1">
-                  <img src={errorIcon} className="h-4 w-4 text-red-400" />
-                  <p className="text-red-400 text-xs">{errors.email}</p>
-                </div>
+                <p className="text-red-400 text-xs">{errors.email}</p>
               )}
             </div>
             <div className="w-10/12">
@@ -186,19 +160,8 @@ export default function SignupForm() {
                   placeholder="رمز عبور"
                   value={password}
                   onChange={onChange}
-                  className={clsx(
-                    "placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-8",
-                    {
-                      "border-red-600": showError.password && errors.password,
-                    }
-                  )}
+                  className="placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-8"
                   autoComplete="new-password"
-                  onBlur={() => {
-                    setShowError({
-                      ...showError,
-                      password: true,
-                    });
-                  }}
                 />
                 <button
                   type="button"
@@ -213,11 +176,8 @@ export default function SignupForm() {
                   )}
                 </button>
               </div>
-              {showError.password && errors.password && (
-                <div className="flex gap-1 mr-2 mt-1">
-                  <img src={errorIcon} className="h-4 w-4 text-red-400" />
-                  <p className="text-red-400 text-xs">{errors.password}</p>
-                </div>
+              {errors.password && (
+                <p className="text-red-400 text-xs">{errors.password}</p>
               )}
             </div>
             <div className="w-10/12">
@@ -233,12 +193,7 @@ export default function SignupForm() {
                   placeholder=" تکرار رمز عبور"
                   value={confirmPassword}
                   onChange={onChange}
-                  className={clsx(
-                    "placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-8",
-                    {
-                      "border-red-600": showError.confirmPassword,
-                    }
-                  )}
+                  className="placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-8"
                   autoComplete="new-password"
                 />
                 <button
@@ -254,18 +209,13 @@ export default function SignupForm() {
                   )}
                 </button>
               </div>
-              {showError.confirmPassword && errors.confirmPassword && (
-                <div className="flex gap-1 mr-2 mt-1">
-                  <img src={errorIcon} className="h-4 w-4 text-red-400" />
-                  <p className="text-red-400 text-xs">
-                    {errors.confirmPassword}
-                  </p>
-                </div>
+              {errors.confirmPassword && (
+                <p className="text-red-400 text-xs">{errors.confirmPassword}</p>
               )}
             </div>
             <Button
               type="submit"
-              className="w-3/12 text-sm rounded-full self-end ml-8 mt-3 bg-primary"
+              className="w-3/12 text-sm rounded-full rahnema self-end ml-8 mt-3"
               disabled={!isValid}
             >
               ثبت نام
