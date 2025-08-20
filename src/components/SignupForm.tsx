@@ -1,95 +1,64 @@
-import {
-  useReducer,
-  useMemo,
-  useState,
-  type ChangeEvent,
-  type FormEvent,
-} from "react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Mail, User } from "lucide-react";
+import clsx from "clsx";
+import errorIcon from "../assets/Images/errorIcon.svg";
 
-type State = {
-  username: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-};
-
-type Action =
-  | { type: "UPDATE_FIELD"; payload: { name: keyof State; value: string } }
-  | { type: "RESET" };
-
-const initialState: State = {
-  username: "",
-  email: "",
-  password: "",
-  confirmPassword: "",
-};
-
-function reducer(state: State, action: Action): State {
-  switch (action.type) {
-    case "UPDATE_FIELD": {
-      const { name, value } = action.payload;
-      return { ...state, [name]: value };
+const schema = z
+  .object({
+    username: z.string().trim().min(5, "نام کاربری باید حداقل ۵ کاراکتر باشد"),
+    email: z.string().email("ایمیل معتبر نیست"),
+    password: z
+      .string()
+      .min(8, "رمز عبور باید حداقل ۸ کاراکتر باشد")
+      .regex(/[A-Z]/, "رمز عبور باید حداقل یک حرف بزرگ داشته باشد")
+      .regex(/[a-z]/, "رمز عبور باید حداقل یک حرف کوچک داشته باشد")
+      .regex(/[^A-Za-z0-9]/, "رمز عبور باید حداقل یک کاراکتر خاص داشته باشد"),
+    confirmPassword: z.string().min(8, "تکرار رمز عبور الزامی است"),
+  })
+  .superRefine(({ password, confirmPassword }, ctx) => {
+    if (confirmPassword !== password) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["confirmPassword"],
+        message: "تطابق ندارد",
+      });
     }
-    case "RESET":
-      return initialState;
-    default:
-      return state;
-  }
-}
+  });
 
-const emailOk = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+type FormValues = z.infer<typeof schema>;
 
 export default function SignupForm() {
-  const [state, dispatch] = useReducer(reducer, initialState);
   const [showPwd, setShowPwd] = useState(false);
   const [showPwd2, setShowPwd2] = useState(false);
 
-  //TODO: change any
-  const [showError, setShowError] = useState<any>({
-    username: false,
-    password: false,
-    email: false,
-    confirmPassword: false,
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isValid, touchedFields },
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    mode: "onChange",
   });
 
-  const { username, email, password, confirmPassword } = state;
-
-  const errors = useMemo(() => {
-    const e: Partial<Record<keyof State, string>> = {};
-    if (!username.trim()) e.username = "نام کاربری را وارد کنید";
-    if (!emailOk(email)) e.email = "ایمیل معتبر نیست";
-    if (password.length < 6) e.password = "رمز عبور حداقل ۶ کاراکتر";
-    if (confirmPassword !== password) e.confirmPassword = "تطابق ندارد";
-    return e;
-  }, [username, email, password, confirmPassword]);
-
-  const isValid = useMemo(() => Object.keys(errors).length === 0, [errors]);
-
-  const onChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    dispatch({
-      type: "UPDATE_FIELD",
-      payload: { name: name as keyof State, value },
-    });
+  const onSubmit = (data: FormValues) => {
+    const { confirmPassword, ...payload } = data;
+    console.log("Signup payload:", payload);
+    reset();
   };
 
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!isValid) return;
-    const { confirmPassword, ...mamad } = state;
-    console.log("confirmPassword", confirmPassword);
-    console.log("mamad", mamad);
-    console.log("Signup payload:", mamad);
-    dispatch({ type: "RESET" });
-  };
+  const err = (name: keyof FormValues) =>
+    errors[name]?.message && touchedFields[name];
 
   return (
-    <div className=" w-full grid place-items-center">
+    <div className="w-full grid place-items-center">
       <Card className="w-full rounded-b-4xl h-full max-w-md bg-[#f5f5f5] border-none shadow-none">
         <CardHeader>
           <CardTitle className="text-sm font-light text-center">
@@ -98,28 +67,32 @@ export default function SignupForm() {
         </CardHeader>
         <CardContent>
           <form
-            onSubmit={onSubmit}
+            onSubmit={handleSubmit(onSubmit)}
             className="sm:space-y-4 space-y-5 w-full flex flex-col items-center"
+            noValidate
           >
             <div className="w-10/12">
               <Label htmlFor="username" className="flex items-center"></Label>
-              <Input
-                id="username"
-                name="username"
-                placeholder="نام کاربری"
-                value={username}
-                onChange={onChange}
-                className="placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500"
-                autoComplete="username"
-                onBlur={() => {
-                  setShowError({
-                    ...showError,
-                    username: true,
-                  });
-                }}
-              />
-              {showError.username && errors.username && (
-                <p className="text-red-400 text-xs">{errors.username}</p>
+              <div className="relative">
+                <User className="w-4 h-4 absolute bottom-[10px] right-2 text-[#D8D8D8]" />
+                <Input
+                  id="username"
+                  placeholder="نام کاربری"
+                  autoComplete="username"
+                  {...register("username")}
+                  className={clsx(
+                    "placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-7",
+                    { "border-red-600": err("username") }
+                  )}
+                />
+              </div>
+              {err("username") && (
+                <div className="flex gap-1 mr-2 mt-1">
+                  <img src={errorIcon} className="h-4 w-4 text-red-400" />
+                  <p className="text-red-400 text-xs">
+                    {errors.username?.message}
+                  </p>
+                </div>
               )}
             </div>
             <div className="w-10/12">
@@ -127,24 +100,27 @@ export default function SignupForm() {
                 htmlFor="email"
                 className="flex items-center gap-2"
               ></Label>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="ایمیل"
-                value={email}
-                onChange={onChange}
-                className="placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500"
-                autoComplete="email"
-                onBlur={() => {
-                  setShowError({
-                    ...showError,
-                    email: true,
-                  });
-                }}
-              />
-              {showError.email && errors.email && (
-                <p className="text-red-400 text-xs">{errors.email}</p>
+              <div className="relative">
+                <Mail className="w-4 h-4 absolute bottom-[10px] right-2 text-[#D8D8D8]" />
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="ایمیل"
+                  autoComplete="email"
+                  {...register("email")}
+                  className={clsx(
+                    "placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-7",
+                    { "border-red-600": err("email") }
+                  )}
+                />
+              </div>
+              {err("email") && (
+                <div className="flex gap-1 mr-2 mt-1">
+                  <img src={errorIcon} className="h-4 w-4 text-red-400" />
+                  <p className="text-red-400 text-xs">
+                    {errors.email?.message}
+                  </p>
+                </div>
               )}
             </div>
             <div className="w-10/12">
@@ -155,18 +131,19 @@ export default function SignupForm() {
               <div className="relative">
                 <Input
                   id="password"
-                  name="password"
                   type={showPwd ? "text" : "password"}
                   placeholder="رمز عبور"
-                  value={password}
-                  onChange={onChange}
-                  className="placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-8"
                   autoComplete="new-password"
+                  {...register("password")}
+                  className={clsx(
+                    "placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-8",
+                    { "border-red-600": err("password") }
+                  )}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPwd((v) => !v)}
-                  className="absolute inset-y-0 right-0 px-3 grid place-items-center text-zinc-400 hover:text-zinc-200"
+                  className="absolute inset-y-0 right-0 px-3 grid place-items-center text-zinc-400 hover:text-zinc-200 cursor-pointer"
                   aria-label={showPwd ? "مخفی کردن" : "نمایش"}
                 >
                   {showPwd ? (
@@ -176,8 +153,13 @@ export default function SignupForm() {
                   )}
                 </button>
               </div>
-              {errors.password && (
-                <p className="text-red-400 text-xs">{errors.password}</p>
+              {err("password") && (
+                <div className="flex gap-1 mr-2 mt-1">
+                  <img src={errorIcon} className="h-4 w-4 text-red-400" />
+                  <p className="text-red-400 text-xs">
+                    {errors.password?.message}
+                  </p>
+                </div>
               )}
             </div>
             <div className="w-10/12">
@@ -188,18 +170,19 @@ export default function SignupForm() {
               <div className="relative">
                 <Input
                   id="confirmPassword"
-                  name="confirmPassword"
                   type={showPwd2 ? "text" : "password"}
                   placeholder=" تکرار رمز عبور"
-                  value={confirmPassword}
-                  onChange={onChange}
-                  className="placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-8"
                   autoComplete="new-password"
+                  {...register("confirmPassword")}
+                  className={clsx(
+                    "placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-8",
+                    { "border-red-600": err("confirmPassword") }
+                  )}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPwd2((v) => !v)}
-                  className="absolute inset-y-0 right-0 px-3 grid place-items-center text-zinc-400 hover:text-zinc-200"
+                  className="absolute inset-y-0 right-0 px-3 grid place-items-center text-zinc-400 hover:text-zinc-200 cursor-pointer"
                   aria-label={showPwd2 ? "مخفی کردن" : "نمایش"}
                 >
                   {showPwd2 ? (
@@ -209,8 +192,13 @@ export default function SignupForm() {
                   )}
                 </button>
               </div>
-              {errors.confirmPassword && (
-                <p className="text-red-400 text-xs">{errors.confirmPassword}</p>
+              {err("confirmPassword") && (
+                <div className="flex gap-1 mr-2 mt-1">
+                  <img src={errorIcon} className="h-4 w-4 text-red-400" />
+                  <p className="text-red-400 text-xs">
+                    {errors.confirmPassword?.message}
+                  </p>
+                </div>
               )}
             </div>
             <Button

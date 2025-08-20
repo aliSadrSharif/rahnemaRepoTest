@@ -9,7 +9,7 @@ const SignupAndLogin = () => {
     <div className="flex flex-col">
       <div className="flex gap-6 z-10 justify-center">
         <h1
-          className={clsx("", {
+          className={clsx("cursor-pointer", {
             "text-[#A5A5A5]": pageState === "singup",
             "text-black": pageState === "login",
           })}
@@ -22,7 +22,7 @@ const SignupAndLogin = () => {
         <span>|</span>
 
         <h1
-          className={clsx({
+          className={clsx("cursor-pointer", {
             "text-[#A5A5A5]": pageState === "login",
             "text-black": pageState === "singup",
           })}

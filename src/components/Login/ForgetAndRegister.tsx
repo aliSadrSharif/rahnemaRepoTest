@@ -4,15 +4,11 @@ function ForgetAndRegister() {
     <div className="flex flex-col gap-4 -mb-3 ">
       <div className="flex items-center">
         <img src={arrowBack} className="w-2 h-2 my-[6px] ml-[6px]" />
-        <a className="text-[#EA5A69] text-sm/5 font-normal font-[Iran-SanS] ">
-          فراموشی رمز عبور
-        </a>
+        <a className="text-primary text-sm font-light ">فراموشی رمز عبور</a>
       </div>
       <div className="flex items-center">
         <img src={arrowBack} className="w-2 h-2 my-[6px] ml-[6px]" />
-        <a className="text-[#EA5A69] text-sm/5 font-normal font-[Iran-SanS] ">
-          ثبت نام در کالج گرام
-        </a>
+        <a className="text-primary text-sm font-light ">ثبت نام در کالج گرام</a>
       </div>
     </div>
   );
