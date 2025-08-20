@@ -1,5 +1,3 @@
-import gmailVector from "../assets/Images/gmail.svg";
-import passwordIcon from "../assets/Images/passwordIcon.svg";
 import errorIcon from "../assets/Images/errorIcon.svg";
 
 import ForgetAndRegister from "../components/Login/ForgetAndRegister";
@@ -9,23 +7,20 @@ import type { SubmitHandler } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import clsx from "clsx";
+import { Eye, EyeOff, Mail } from "lucide-react";
+import { useState } from "react";
+import { Button } from "./ui/button";
 
 const schema = z.object({
-  emailOrUsername: z
-    .string()
-    .min(5, {
-      message: "وارد کردن نام کاربری یا ایمیل با فرمت مناسب الزامی ست",
-    })
-    .refine(
-      (value) => {
-        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-        const isUsername = /^[a-zA-Z0-9@_-]+$/.test(value);
-        return isEmail || isUsername;
-      },
-      {
-        message: "فرمت نام کاربری/ایمیل وارد شده صحیح نیست",
-      }
-    ),
+  emailOrUsername: z.union([
+    z.email("وارد کردن نام کاربری یا ایمیل با فرمت مناسب الزامی ست"),
+    z
+      .string()
+      .min(5, {
+        message: "وارد کردن نام کاربری یا ایمیل با فرمت مناسب الزامی ست",
+      })
+      .regex(/^[a-zA-Z0-9@_-]+$/),
+  ]),
   password: z
     .string()
     .min(8, { message: "وارد کردن رمز عبور با فرمت مناسب الزامی ست" })
@@ -39,11 +34,12 @@ const schema = z.object({
 type FormFields = z.infer<typeof schema>;
 
 function LoginForm() {
+  const [showPwd, setShowPwd] = useState(false);
   const {
     register,
     handleSubmit,
     setError,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<FormFields>({
     resolver: zodResolver(schema),
     mode: "onBlur",
@@ -55,7 +51,6 @@ function LoginForm() {
       password: data.password,
     });
     try {
-      // request body : body
       await new Promise((resolve) => setTimeout(resolve, 1000));
       console.log(body);
     } catch (error) {
@@ -67,12 +62,12 @@ function LoginForm() {
 
   return (
     <>
-      <div className="flex flex-col mb-16 w-80 h-full mt-12 ">
+      <div className="flex flex-col mb-16 w-80 h-full mt-6 ">
         <form
-          className="flex flex-col gap-6 "
+          className="flex flex-col gap-3 "
           onSubmit={handleSubmit(onSubmit)}
         >
-          <p className="text-sm/6 flex items-center ">
+          <p className="text-sm font-light flex items-center ">
             به کالج گرام خوش آمدید. برای ورود کافیه نام کاربری/ایمیل و رمز عبور
             خودتون رو وارد کنید:
           </p>
@@ -86,17 +81,13 @@ function LoginForm() {
                 }
               )}
             >
-              <img
-                src={gmailVector}
-                alt="Username or Email"
-                className="w-4 h-4 flex justify-center items-center"
-              />
+              <Mail className="w-4 h-4 text-[#D8D8D8]" />
 
               <input
                 {...register("emailOrUsername")}
                 type="text"
                 placeholder="نام کاربری یا ایمیل"
-                className="flex placeholder:text-[12px] placeholder:space-y-[12px] placeholder:leading-5 ml-2 mr-2 grow"
+                className="placeholder:text-sm placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-1 w-full outline-none"
               />
             </div>
 
@@ -119,16 +110,23 @@ function LoginForm() {
                 }
               )}
             >
-              <img
-                src={passwordIcon}
-                alt="Password"
-                className="w-4 h-4 flex justify-center items-center"
-              />
+              <button
+                type="button"
+                onClick={() => setShowPwd((v) => !v)}
+                className=" text-zinc-400 hover:text-zinc-200 cursor-pointer"
+                aria-label={showPwd ? "مخفی کردن" : "نمایش"}
+              >
+                {showPwd ? (
+                  <EyeOff className="h-4 w-4" />
+                ) : (
+                  <Eye className="h-4 w-4" />
+                )}
+              </button>
               <input
                 {...register("password")}
-                type="password"
+                type={showPwd ? "text" : "password"}
                 placeholder="رمز عبور"
-                className="flex placeholder:text-[12px] placeholder:space-y-[12px] placeholder:leading-5 ml-2 mr-2 grow"
+                className="placeholder:text-sm placeholder:h-10 rounded-full placeholder:text-[#D8D8D8] bg-white border-[#A5A5A5] focus-visible:border-gray-500 pr-1 w-full outline-none"
               />
             </div>
             {errors.password && (
@@ -142,21 +140,22 @@ function LoginForm() {
           </div>
 
           <div className="flex flex-row-reverse justify-end gap-2 items-center">
-            <label className="text-xs/5">من به خاطر بسپار</label>
+            <label className="text-sm font-light">من به خاطر بسپار</label>
             <input
               {...register("rememberMe")}
               type="checkbox"
-              className="rounded w-3 h-3 accent-[#191919] "
+              className="rounded w-3 h-3 accent-primary cursor-pointer"
             />
           </div>
 
           <div className="flex justify-end">
-            <button
+            <Button
               type="submit"
-              className="w-21 bg-[#EA5A69] py-2 px-2 rounded-2xl flex justify-center  "
+              className="w-3/12 text-sm rounded-full self-end"
+              disabled={!isValid}
             >
-              <span className="text-sm/5 flex  text-white ">ورود</span>
-            </button>
+              ورود
+            </Button>
           </div>
           {errors.root && (
             <div className="text-red-500">{errors.root.message}</div>
