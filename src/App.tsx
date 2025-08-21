@@ -1,12 +1,15 @@
-import BaseLayout from "./components/BaseLayout";
-import SignupAndLogin from "./components/SignupAndLogin";
+// import BaseLayout from "./components/BaseLayout";
+// import SignupAndLogin from "./components/SignupAndLogin";
+
+import ModalEditProfile from "./components/ModalEditProfile";
 
 function App() {
   return (
-    <div dir="rtl" >
-      <BaseLayout>
+    <div dir="rtl">
+      {/* <BaseLayout>
         <SignupAndLogin />
-      </BaseLayout>
+      </BaseLayout> */}
+      <ModalEditProfile />
     </div>
   );
 }
