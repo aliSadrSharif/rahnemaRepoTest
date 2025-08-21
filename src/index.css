@@ -152,6 +152,11 @@
   src: url("./assets/fonts/IRANSansWeb(FaNum).woff2") format("woff2");
 }
 
+@font-face {
+  font-family: Montserrat;
+  src: url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap");
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

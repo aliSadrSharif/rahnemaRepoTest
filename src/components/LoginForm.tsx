@@ -1,7 +1,5 @@
 import errorIcon from "../assets/Images/errorIcon.svg";
-
 import ForgetAndRegister from "../components/Login/ForgetAndRegister";
-
 import { useForm } from "react-hook-form";
 import type { SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -9,33 +7,9 @@ import clsx from "clsx";
 import { Eye, EyeOff, Mail } from "lucide-react";
 import { useState } from "react";
 import { Button } from "./ui/button";
-
-const schema = z.object({
-  emailOrUsername: z.union([
-    z.email("وارد کردن نام کاربری یا ایمیل با فرمت مناسب الزامی ست"),
-    z
-      .string()
-      .min(5, {
-        message: "وارد کردن نام کاربری یا ایمیل با فرمت مناسب الزامی ست",
-      })
-      .regex(/^[a-zA-Z0-9@_-]+$/),
-  ]),
-  password: z
-    .string()
-    .min(8, { message: "وارد کردن رمز عبور با فرمت مناسب الزامی ست" })
-    .regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$/, {
-      message:
-        "باید حداقل 8 حرف و شامل یک عدد، یک حرف بزرگ، یک حرف کوچک و یک کارکتر خاص باشد",
-    }),
-  rememberMe: z.boolean(),
-});
-
-type FormFields = z.infer<typeof schema>;
 import { useMutation } from "@tanstack/react-query";
-
-import type { FormFields, LoginResponse } from "@/Types/Login";
+import type { FormFields, LoginResponse, LoginInputs } from "@/Types/Login";
 import { schema } from "../Types/Login";
-import type { LoginInputs } from "@/Types/Login";
 
 function LoginForm() {
   const [showPwd, setShowPwd] = useState(false);
@@ -56,7 +30,6 @@ function LoginForm() {
         console.log(JSON.stringify({ emailOrUsername, password }));
         const res = await fetch("https://localhost:3000/user/login", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ emailOrUsername, password }),
         });
 
