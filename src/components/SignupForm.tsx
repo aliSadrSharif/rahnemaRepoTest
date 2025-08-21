@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
+import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -9,30 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Eye, EyeOff, Mail, User } from "lucide-react";
 import clsx from "clsx";
 import errorIcon from "../assets/Images/errorIcon.svg";
-
-const schema = z
-  .object({
-    username: z.string().trim().min(5, "نام کاربری باید حداقل ۵ کاراکتر باشد"),
-    email: z.string().email("ایمیل معتبر نیست"),
-    password: z
-      .string()
-      .min(8, "رمز عبور باید حداقل ۸ کاراکتر باشد")
-      .regex(/[A-Z]/, "رمز عبور باید حداقل یک حرف بزرگ داشته باشد")
-      .regex(/[a-z]/, "رمز عبور باید حداقل یک حرف کوچک داشته باشد")
-      .regex(/[^A-Za-z0-9]/, "رمز عبور باید حداقل یک کاراکتر خاص داشته باشد"),
-    confirmPassword: z.string().min(8, "تکرار رمز عبور الزامی است"),
-  })
-  .superRefine(({ password, confirmPassword }, ctx) => {
-    if (confirmPassword !== password) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ["confirmPassword"],
-        message: "تطابق ندارد",
-      });
-    }
-  });
-
-type FormValues = z.infer<typeof schema>;
+import { schema } from "@/Types/Signup";
+import { useMutation } from "@tanstack/react-query";
+import type { SignupInputs, SignupResponse, FormFields } from "@/Types/Signup";
 
 export default function SignupForm() {
   const [showPwd, setShowPwd] = useState(false);
@@ -43,18 +21,51 @@ export default function SignupForm() {
     handleSubmit,
     reset,
     formState: { errors, isValid, touchedFields },
-  } = useForm<FormValues>({
+  } = useForm<FormFields>({
     resolver: zodResolver(schema),
     mode: "onChange",
   });
 
-  const onSubmit = (data: FormValues) => {
+  const { data, isError, isPending, isSuccess, mutate, variables } =
+    useMutation({
+      mutationKey: ["loginMutate"],
+      mutationFn: async ({ username, email, password }: SignupInputs) => {
+        console.log(JSON.stringify({ username, email, password }));
+        const res = await fetch("https://localhost:3000/user/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, email, password }),
+        });
+
+        if (!res.ok) {
+          throw new Error(data?.message);
+        }
+        return res.json();
+      },
+      onError: (error: SignupResponse) => {
+        // TODO : handling diffrent types of errors
+
+        // should front handle the messages or back ?
+        console.log(error.message);
+      },
+      onSuccess: (data: SignupResponse) => {
+        // TODO : storing the access token
+        console.log("Access Token:", data.data?.accessToken);
+      },
+    });
+
+  const onSubmit: SubmitHandler<FormFields> = (data) => {
     const { confirmPassword, ...payload } = data;
     console.log("Signup payload:", payload);
+    mutate({
+      username: data.username,
+      email: data.email,
+      password: data.password,
+    });
     reset();
   };
 
-  const err = (name: keyof FormValues) =>
+  const err = (name: keyof FormFields) =>
     errors[name]?.message && touchedFields[name];
 
   return (
@@ -71,7 +82,7 @@ export default function SignupForm() {
             className="sm:space-y-4 space-y-5 w-full flex flex-col items-center"
             noValidate
           >
-            <div className="w-10/12 relative">
+            <div className="w-10/12">
               <Label htmlFor="username" className="flex items-center"></Label>
               <div className="relative">
                 <User className="w-4 h-4 absolute bottom-[10px] right-2 text-[#D8D8D8]" />
@@ -203,7 +214,7 @@ export default function SignupForm() {
             </div>
             <Button
               type="submit"
-              className="w-3/12 text-sm rounded-full self-end ml-8 mt-3 bg-primary"
+              className="w-3/12 text-sm rounded-full rahnema self-end ml-8 mt-3"
               disabled={!isValid}
             >
               ثبت نام
