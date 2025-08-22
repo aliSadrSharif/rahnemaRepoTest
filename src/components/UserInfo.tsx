@@ -6,7 +6,6 @@ function UserInfo({
   username,
   firstName,
   lastName,
-  userNickName,
   userBio,
 }: ProfileInfo) {
   return (
@@ -16,7 +15,6 @@ function UserInfo({
         username={username}
         firstName={firstName}
         lastName={lastName}
-        userNickName={userNickName}
         userBio={userBio}
       />
       <EditProfileButton />

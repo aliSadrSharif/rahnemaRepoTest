@@ -31,16 +31,20 @@ export default function SignupForm() {
       mutationKey: ["loginMutate"],
       mutationFn: async ({ username, email, password }: SignupInputs) => {
         console.log(JSON.stringify({ username, email, password }));
-        const res = await fetch("https://localhost:3000/user/register", {
+        const res = await fetch("http://localhost:3000/register", {
           method: "POST",
+          // credentials :  ,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ username, email, password }),
+          credentials: "include",
         });
 
         if (!res.ok) {
           throw new Error(data?.message);
+        } else {
+          console.log("Registration successful");
+          return res.json();
         }
-        return res.json();
       },
       onError: (error: SignupResponse) => {
         // TODO : handling diffrent types of errors
@@ -50,7 +54,7 @@ export default function SignupForm() {
       },
       onSuccess: (data: SignupResponse) => {
         // TODO : storing the access token
-        console.log("Access Token:", data.data?.accessToken);
+        console.log(data.message);
       },
     });
 

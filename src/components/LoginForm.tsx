@@ -10,6 +10,7 @@ import { Button } from "./ui/button";
 import { useMutation } from "@tanstack/react-query";
 import type { FormFields, LoginResponse, LoginInputs } from "@/Types/Login";
 import { schema } from "../Types/Login";
+import { includes } from "zod";
 
 function LoginForm() {
   const [showPwd, setShowPwd] = useState(false);
@@ -28,9 +29,11 @@ function LoginForm() {
       mutationKey: ["loginMutate"],
       mutationFn: async ({ emailOrUsername, password }: LoginInputs) => {
         console.log(JSON.stringify({ emailOrUsername, password }));
-        const res = await fetch("https://localhost:3000/user/login", {
+        const res = await fetch("http://localhost:3000/login", {
+          headers: { "Content-Type": "application/json" },
           method: "POST",
           body: JSON.stringify({ emailOrUsername, password }),
+          credentials: "include",
         });
 
         if (!res.ok) {
@@ -147,7 +150,7 @@ function LoginForm() {
           <div className="flex justify-end">
             <Button
               type="submit"
-              className="w-3/12 text-sm rounded-full self-end"
+              className="w-3/12 text-sm rounded-full self-end bg-[#EA5A69]"
               disabled={!isValid}
             >
               ورود

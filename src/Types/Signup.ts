@@ -32,7 +32,4 @@ export interface SignupInputs {
 export interface SignupResponse {
   status: string;
   message: string;
-  data?: {
-    accessToken: string;
-  };
 }
