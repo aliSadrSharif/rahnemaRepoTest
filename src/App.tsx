@@ -1,7 +1,6 @@
-// import BaseLayout from "./components/BaseLayout";
-// import SignupAndLogin from "./components/SignupAndLogin";
-
-import ModalEditProfile from "./components/ModalEditProfile";
+import BaseLayout from "./components/BaseLayout";
+import SignupAndLogin from "./components/SignupAndLogin";
+import UserProfile from "./components/UserProfile";
 
 function App() {
   return (
@@ -9,7 +8,7 @@ function App() {
       {/* <BaseLayout>
         <SignupAndLogin />
       </BaseLayout> */}
-      <ModalEditProfile />
+      <UserProfile />
     </div>
   );
 }
