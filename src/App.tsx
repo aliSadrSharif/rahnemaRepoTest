@@ -1,14 +1,16 @@
-import BaseLayout from "./components/BaseLayout";
-import SignupAndLogin from "./components/SignupAndLogin";
-import UserProfile from "./components/UserProfile";
+import SignupAndLogin from "./Pages/SignupAndLogin/SignupAndLogin";
+import UserProfile from "./Pages/Profile/UserProfile";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 function App() {
   return (
     <div dir="rtl">
-      {/* <BaseLayout>
-        <SignupAndLogin />
-      </BaseLayout> */}
-      <UserProfile />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<SignupAndLogin />} />
+          <Route path="/Profile" element={<UserProfile />} />
+        </Routes>
+      </BrowserRouter>
     </div>
   );
 }
