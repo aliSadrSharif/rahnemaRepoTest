@@ -9,13 +9,7 @@ export const schema = z.object({
       })
       .regex(/^[a-zA-Z0-9@_-]+$/),
   ]),
-  password: z
-    .string()
-    .min(8, { message: "وارد کردن رمز عبور با فرمت مناسب الزامی ست" })
-    .regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$/, {
-      message:
-        "باید حداقل 8 حرف و شامل یک عدد، یک حرف بزرگ، یک حرف کوچک و یک کارکتر خاص باشد",
-    }),
+  password: z.string(),
   rememberMe: z.boolean(),
 });
 

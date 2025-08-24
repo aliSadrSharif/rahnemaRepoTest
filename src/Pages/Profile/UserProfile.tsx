@@ -7,34 +7,18 @@ import type { AccessToken } from "../../Types/Authentication";
 import type { ProfileInfo } from "../../Types/Profile";
 import profilePhoto from "../../assets/Images/profileAvatar.svg";
 import { useState } from "react";
-const API = "https://localhost"; //// move to env
+import { useProfile } from "./useProfile";
 
 function UserProfile() {
-  const accessToken = "1234";
-  const [error, setError] = useState("");
+  const accessToken =
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjJmNzFhYWNkLTY0MTAtNDYwMy1hNmY1LTZiMjBkNDViYTI4NCIsInVzZXJuYW1lIjoidGVzdHRlc3QiLCJlbWFpbCI6InRlc3R0ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc1NTg5MjkyMywiZXhwIjoxNzU1ODk2NTIzfQ.LUQLbuBnKTNPqZjy3U2dCeLJUPd4JRzUfdq_C9AUx5A";
 
-  // const useProfile = async (accessToken: AccessToken) => {
-  //   return useQuery({
-  //     queryKey: ["GetProfileInfo", ""],
-  //     queryFn: async (accessToken): Promise<ProfileInfo> => {
-  //       const response = await fetch(`${API}/profile`, {
-  //         method: "POST",
-  //         body: JSON.stringify(accessToken),
-  //       });
-  //       return await response.json();
-  //     },
-  //     retry: false,
-  //   });
-  // };
+  const { data, isError, isPending, isSuccess } = useProfile(accessToken);
+  if (isPending) return <p>لطفا منتظر بمانید ...</p>;
+  if (isError || !data) {
+    console.log("Error fetching profile");
+  }
 
-  // const { data, isError, isPending, isSuccess } = await useProfile(accessToken);
-
-  // if (!data || data === undefined) {
-  //
-  //   setError("Fetching data failed");
-  //   throw "failedddddddd";
-  // }
-  // const { profilePhotoUrl, username, firstName, lastName, userBio } = data;
   const { profilePhotoUrl, username, firstName, lastName, userBio } = {
     profilePhotoUrl: profilePhoto,
     username: "mahmz",
@@ -50,15 +34,11 @@ function UserProfile() {
         <div className="flex flex-col gap-4 sm:grow">
           <span className=" text-xl font-bold h-8">صفحه من</span>
           <UserInfo
-            profilePhotoUrl={profilePhotoUrl ? profilePhotoUrl : profilePhoto}
-            username={username ? username : "mahmz"}
-            firstName={firstName ? firstName : "مهشید"}
-            lastName={lastName ? lastName : "منزه"}
-            userBio={
-              userBio
-                ? userBio
-                : " Lover, not a fighter, spreading ✌️all over the 🌎"
-            }
+            profilePhotoUrl={data?.profilePhotoUrl ?? profilePhotoUrl}
+            username={data?.username ?? username}
+            firstName={data?.firstName ?? firstName}
+            lastName={data?.lastName ?? lastName}
+            userBio={data?.userBio ?? userBio}
           />
           <div className="border-b border-[#A5A5A5]"></div>
           <UserPosts />
