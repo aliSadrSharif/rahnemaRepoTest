@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -126,7 +126,7 @@ export default function ModalEditProfile() {
 
   return (
     <div className="w-full grid place-items-center">
-      <Card className="w-full rounded-b-4xl h-full max-w-md bg-[#f5f5f5] border-none shadow-none">
+      <Card className="w-full rounded-b-4xl h-full sm:w-md bg-[#f5f5f5] border-none shadow-none">
         <CardHeader>
           <CardTitle className="text-lg font-bold text-center">
             ویرایش حساب
@@ -347,7 +347,9 @@ export default function ModalEditProfile() {
                 type="submit"
                 className="rounded-full px-6 bg-primary"
                 disabled={!isValid}
-              ></Button>
+              >
+                ثبت تغییرات
+              </Button>
             </div>
           </form>
         </CardContent>

@@ -1,5 +1,5 @@
-import ProfilePhoto from "../assets/Images/profileAvatar.svg";
-import type { ProfileInfo } from "../Types/Profile";
+import ProfilePhoto from "../../assets/Images/profileAvatar.svg";
+import type { ProfileInfo } from "../../Types/Profile";
 
 function UserInfoDetail({
   profilePhotoUrl,

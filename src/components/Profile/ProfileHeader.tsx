@@ -1,4 +1,4 @@
-import RahLogo from "../assets/Images/rahLogo.svg";
+import RahLogo from "../../assets/Images/rahLogo.svg";
 
 function ProfileHeader() {
   return (

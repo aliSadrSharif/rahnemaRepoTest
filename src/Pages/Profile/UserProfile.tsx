@@ -1,11 +1,11 @@
-import ProfileHeader from "./ProfileHeader";
-import ProfileSidebar from "./ProfileSidebar";
-import UserInfo from "./UserInfo";
-import UserPosts from "./UserPosts";
+import ProfileHeader from "../../components/Profile/ProfileHeader";
+import ProfileSidebar from "../../components/Profile/ProfileSidebar";
+import UserInfo from "../../components/Profile/UserInfo";
+import UserPosts from "../../components/Profile/UserPosts";
 import { useQuery } from "@tanstack/react-query";
-import type { AccessToken } from "@/Types/Authentication";
-import type { ProfileInfo } from "@/Types/Profile";
-import profilePhoto from "../assets/Images/profileAvatar.svg";
+import type { AccessToken } from "../../Types/Authentication";
+import type { ProfileInfo } from "../../Types/Profile";
+import profilePhoto from "../../assets/Images/profileAvatar.svg";
 import { useState } from "react";
 const API = "https://localhost"; //// move to env
 

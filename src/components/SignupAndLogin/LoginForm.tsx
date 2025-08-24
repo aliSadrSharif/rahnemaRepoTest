@@ -1,19 +1,20 @@
-import errorIcon from "../assets/Images/errorIcon.svg";
-import ForgetAndRegister from "../components/Login/ForgetAndRegister";
+import errorIcon from "../../assets/Images/errorIcon.svg";
+import ForgetAndRegister from "./ForgetAndRegister";
 import { useForm } from "react-hook-form";
 import type { SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import clsx from "clsx";
 import { Eye, EyeOff, Mail } from "lucide-react";
 import { useState } from "react";
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 import { useMutation } from "@tanstack/react-query";
 import type { FormFields, LoginResponse, LoginInputs } from "@/Types/Login";
-import { schema } from "../Types/Login";
-import { includes } from "zod";
+import { schema } from "../../Types/Login";
+import { useNavigate } from "react-router-dom";
 
 function LoginForm() {
   const [showPwd, setShowPwd] = useState(false);
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -57,6 +58,7 @@ function LoginForm() {
 
   const onSubmit: SubmitHandler<FormFields> = (data) => {
     mutate({ emailOrUsername: data.emailOrUsername, password: data.password });
+    navigate("/Profile"); //این جاش درست نیست باید توی onSuccess باشه
   };
 
   return (

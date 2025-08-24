@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Eye, EyeOff, Mail, User } from "lucide-react";
 import clsx from "clsx";
-import errorIcon from "../assets/Images/errorIcon.svg";
+import errorIcon from "../../assets/Images/errorIcon.svg";
 import { schema } from "@/Types/Signup";
 import { useMutation } from "@tanstack/react-query";
 import type { SignupInputs, SignupResponse, FormFields } from "@/Types/Signup";
