@@ -1,5 +1,5 @@
-import logo from "../../assets/Images/rahLogo.svg";
-import loginbg from "../../assets/Images/loginbg.jpg";
+import logo from "@/assets/Images/rahLogo.svg";
+import loginbg from "@/assets/Images/loginbg.jpg";
 
 interface Props {
   children: React.ReactNode;

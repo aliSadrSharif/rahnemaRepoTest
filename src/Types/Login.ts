@@ -1,7 +1,7 @@
 import z from "zod";
 export const schema = z.object({
   emailOrUsername: z.union([
-    z.email("وارد کردن نام کاربری یا ایمیل با فرمت مناسب الزامی ست"),
+    z.string().email("وارد کردن نام کاربری یا ایمیل با فرمت مناسب الزامی ست"),
     z
       .string()
       .min(5, {
@@ -9,8 +9,14 @@ export const schema = z.object({
       })
       .regex(/^[a-zA-Z0-9@_-]+$/),
   ]),
-  password: z.string(),
-  rememberMe: z.boolean(),
+  password: z
+    .string()
+    .min(8, { message: "وارد کردن رمز عبور با فرمت مناسب الزامی ست" })
+    .regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$/, {
+      message:
+        "باید حداقل 8 حرف و شامل یک عدد، یک حرف بزرگ، یک حرف کوچک و یک کارکتر خاص باشد",
+    }),
+  rememberMe: z.boolean().optional(),
 });
 
 export interface LoginInputs {

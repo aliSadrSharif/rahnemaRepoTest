@@ -1,6 +1,6 @@
 import type { ProfileInfo } from "@/Types/Profile";
-import EditProfileButton from "./EditProfileButton";
 import UserInfoDetail from "./UserInfoDetail";
+import { ModalEditProfile } from "./ModalEditProfile";
 function UserInfo({
   profilePhotoUrl,
   username,
@@ -9,7 +9,7 @@ function UserInfo({
   userBio,
 }: ProfileInfo) {
   return (
-    <div className="flex flex-col gap-4 ">
+    <div className="flex items-center gap-4 sm:flex-row sm:justify-between flex-col">
       <UserInfoDetail
         profilePhotoUrl={profilePhotoUrl}
         username={username}
@@ -17,7 +17,9 @@ function UserInfo({
         lastName={lastName}
         userBio={userBio}
       />
-      <EditProfileButton />
+      <div className="max-sm:w-full">
+        <ModalEditProfile />
+      </div>
     </div>
   );
 }
