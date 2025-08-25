@@ -7,7 +7,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Switch } from "@/components/ui/switch";
+// import { Switch } from "@/components/ui/switch";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -19,8 +19,16 @@ import clsx from "clsx";
 import errorIcon from "@/assets/Images/errorIcon.svg";
 import { schema } from "@/Types/ModalEditProfile";
 import type { FormValues } from "@/Types/ModalEditProfile";
-
+import { useAuthStore } from "@/stores/authStore";
+import { useMutation } from "@tanstack/react-query";
+import type {
+  EditProfileRequest,
+  EditProfileResponse,
+  ProfileInfo,
+} from "@/Types/Profile";
+import { backEndUrl } from "@/Pages/Profile/UserProfile";
 export function ModalEditProfile() {
+  const accessToken = useAuthStore((state) => state.accessToken);
   const [showPwd, setShowPwd] = useState(false);
   const [showPwd2, setShowPwd2] = useState(false);
 
@@ -56,6 +64,29 @@ export function ModalEditProfile() {
     return () => URL.revokeObjectURL(url);
   }, [avatarFile]);
 
+  const { data, isError, isSuccess, mutate } = useMutation({
+    mutationKey: ["getProfileData"],
+    mutationFn: async (payload: EditProfileRequest) => {
+      console.log("payload :", JSON.stringify(payload));
+      const res = await fetch(`${backEndUrl}/Profile/editProfile`, {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        method: "POST",
+        body: JSON.stringify(payload),
+        credentials: "include",
+      });
+
+      if (isSuccess) {
+        console.log("پروفایل شما با موفقیت ویرایش شد");
+      }
+      if (isError) {
+        console.log(" ویرایش پروفایل موفقیت آمیز نبود");
+      }
+    },
+  });
+
   const onSubmit = (data: FormValues) => {
     const cleaned: Record<string, unknown> = {};
     Object.entries(data).forEach(([k, v]) => {
@@ -65,6 +96,15 @@ export function ModalEditProfile() {
       cleaned.avatarFile = { name: avatarFile.name, size: avatarFile.size };
     console.log("EditProfile payload:", cleaned);
     setSavedOnce(true);
+    const payload: EditProfileRequest = {
+      profilePhotoUrl: data.profilePhotoUrl,
+      firstName: data.firstName,
+      lastName: data.lastName,
+      email: data.email,
+      password: data.password,
+      userBio: data.bio,
+    };
+    mutate(payload);
   };
 
   const err = (name: keyof FormValues) =>

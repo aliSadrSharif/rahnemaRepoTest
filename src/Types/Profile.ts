@@ -5,3 +5,19 @@ export interface ProfileInfo {
   lastName?: string;
   userBio?: string;
 }
+
+export interface EditProfileRequest {
+  profilePhotoUrl?: string;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  password?: string;
+  isPrivate?: boolean;
+  userBio?: string;
+}
+
+export interface EditProfileResponse {
+  status: string;
+  message: string;
+  data: {};
+}

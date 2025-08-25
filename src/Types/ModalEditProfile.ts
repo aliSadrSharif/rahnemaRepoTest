@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const schema = z
   .object({
+    profilePhotoUrl: z.string().optional(),
     firstName: z.string().trim().optional(),
     lastName: z.string().trim().optional(),
     email: z.string().trim().email("ایمیل معتبر نیست").optional(),
