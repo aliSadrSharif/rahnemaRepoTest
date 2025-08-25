@@ -4,5 +4,4 @@ export interface ProfileInfo {
   firstName?: string;
   lastName?: string;
   userBio?: string;
-  // userPosts ?: UserPost[] TODO
 }

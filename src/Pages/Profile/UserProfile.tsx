@@ -3,45 +3,43 @@ import ProfileSidebar from "../../components/Profile/ProfileSidebar";
 import UserInfo from "../../components/Profile/UserInfo";
 import UserPosts from "../../components/Profile/UserPosts";
 import { useQuery } from "@tanstack/react-query";
-import type { AccessToken } from "../../Types/Authentication";
 import type { ProfileInfo } from "../../Types/Profile";
 import profilePhoto from "../../assets/Images/profileAvatar.svg";
-import { useState } from "react";
-const API = "https://localhost"; //// move to env
-
+import { useAuthStore } from "../../stores/authStore";
+export const backEndUrl = "http://localhost:3000";
 function UserProfile() {
-  const accessToken = "1234";
-  const [error, setError] = useState("");
+  const accessToken = useAuthStore((state) => state.accessToken);
 
-  // const useProfile = async (accessToken: AccessToken) => {
-  //   return useQuery({
-  //     queryKey: ["GetProfileInfo", ""],
-  //     queryFn: async (accessToken): Promise<ProfileInfo> => {
-  //       const response = await fetch(`${API}/profile`, {
-  //         method: "POST",
-  //         body: JSON.stringify(accessToken),
-  //       });
-  //       return await response.json();
-  //     },
-  //     retry: false,
-  //   });
-  // };
+  const { data, isError, isPending, isSuccess } = useQuery({
+    queryKey: ["getProfileData"],
+    queryFn: async (): Promise<ProfileInfo> => {
+      const response = await fetch(`${backEndUrl}/profile/getInfo`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+      return await response.json();
+    },
+    enabled: !!accessToken,
+  });
+  if (isSuccess) {
+    console.log("Fetching was Successful", data);
+  }
 
-  // const { data, isError, isPending, isSuccess } = await useProfile(accessToken);
+  if (isError) {
+    console.log("Fetching profile data failed");
+  }
 
-  // if (!data || data === undefined) {
-  //
-  //   setError("Fetching data failed");
-  //   throw "failedddddddd";
-  // }
-  // const { profilePhotoUrl, username, firstName, lastName, userBio } = data;
-  const { profilePhotoUrl, username, firstName, lastName, userBio } = {
+  const profile = data ?? {
     profilePhotoUrl: profilePhoto,
     username: "mahmz",
     firstName: "مهشید",
     lastName: "منزه",
     userBio: " Lover, not a fighter, spreading ✌️all over the 🌎",
   };
+
   return (
     <div className="flex flex-col bg-[#F5F5F5]">
       <ProfileHeader />
@@ -50,15 +48,11 @@ function UserProfile() {
         <div className="flex flex-col gap-4 sm:grow">
           <span className=" text-xl font-bold h-8">صفحه من</span>
           <UserInfo
-            profilePhotoUrl={profilePhotoUrl ? profilePhotoUrl : profilePhoto}
-            username={username ? username : "mahmz"}
-            firstName={firstName ? firstName : "مهشید"}
-            lastName={lastName ? lastName : "منزه"}
-            userBio={
-              userBio
-                ? userBio
-                : " Lover, not a fighter, spreading ✌️all over the 🌎"
-            }
+            profilePhotoUrl={profile.profilePhotoUrl}
+            username={profile.username}
+            firstName={profile.firstName}
+            lastName={profile.lastName}
+            userBio={profile.userBio}
           />
           <div className="border-b border-[#A5A5A5]"></div>
           <UserPosts />

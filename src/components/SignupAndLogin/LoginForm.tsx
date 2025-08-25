@@ -11,10 +11,12 @@ import { useMutation } from "@tanstack/react-query";
 import type { FormFields, LoginResponse, LoginInputs } from "@/Types/Login";
 import { schema } from "../../Types/Login";
 import { useNavigate } from "react-router-dom";
+import { useAuthStore } from "../../stores/authStore";
 
 function LoginForm() {
   const [showPwd, setShowPwd] = useState(false);
   const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
@@ -43,22 +45,21 @@ function LoginForm() {
         return res.json();
       },
       onError: (error: LoginResponse) => {
-        // TODO : handling diffrent types of errors
         setError("password", {
           type: "manual",
-          // should front handle the messages or back ?
           message: error.message,
         });
       },
       onSuccess: (data: LoginResponse) => {
-        // TODO : storing the access token
-        console.log("Access Token:", data.data?.accessToken);
+        const token = data.data?.accessToken;
+        console.log("Access Token:");
+        if (token) useAuthStore.getState().setAccessToken(token);
+        navigate("/Profile");
       },
     });
 
   const onSubmit: SubmitHandler<FormFields> = (data) => {
     mutate({ emailOrUsername: data.emailOrUsername, password: data.password });
-    navigate("/Profile"); //این جاش درست نیست باید توی onSuccess باشه
   };
 
   return (
