@@ -21,3 +21,15 @@ export interface EditProfileResponse {
   message: string;
   data: {};
 }
+
+export interface Post {
+  postImages: File[];
+  caption?: string;
+}
+export interface GetPostsResponse {
+  status: string;
+  message: string;
+  data: {
+    posts: Post[];
+  };
+}

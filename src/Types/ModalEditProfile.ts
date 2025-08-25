@@ -14,25 +14,25 @@ export const schema = z
         if (!val) return;
         if (val.length < 8) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             error: "رمز عبور باید حداقل ۸ کاراکتر باشد",
           });
         }
         if (!/[A-Z]/.test(val)) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             error: "حداقل یک حرف بزرگ لازم است",
           });
         }
         if (!/[a-z]/.test(val)) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             error: "حداقل یک حرف کوچک لازم است",
           });
         }
         if (!/[^A-Za-z0-9]/.test(val)) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             error: "حداقل یک کاراکتر خاص لازم است",
           });
         }
@@ -45,7 +45,7 @@ export const schema = z
     // هر دو اختیاری‌اند؛ فقط اگر هر دو وارد شدند و برابر نبودند، خطا بده
     if (password && confirmPassword && confirmPassword !== password) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["confirmPassword"],
         error: "تطابق ندارد",
       });

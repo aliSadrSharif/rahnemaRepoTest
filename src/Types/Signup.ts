@@ -2,20 +2,30 @@ import { z } from "zod";
 
 export const schema = z
   .object({
-    username: z.string().trim().min(5, "نام کاربری باید حداقل ۵ کاراکتر باشد"),
+    username: z
+      .string()
+      .trim()
+      .min(5, { message: "نام کاربری باید حداقل ۵ کاراکتر باشد" }),
+
     email: z.string().email("ایمیل معتبر نیست"),
+
     password: z
       .string()
-      .min(8, "رمز عبور باید حداقل ۸ کاراکتر باشد")
-      .regex(/[A-Z]/, "رمز عبور باید حداقل یک حرف بزرگ داشته باشد")
-      .regex(/[a-z]/, "رمز عبور باید حداقل یک حرف کوچک داشته باشد")
-      .regex(/[^A-Za-z0-9]/, "رمز عبور باید حداقل یک کاراکتر خاص داشته باشد"),
-    confirmPassword: z.string().min(8, "تکرار رمز عبور الزامی است"),
+      .min(8, { message: "رمز عبور باید حداقل ۸ کاراکتر باشد" })
+      .regex(/[A-Z]/, { message: "رمز عبور باید حداقل یک حرف بزرگ داشته باشد" })
+      .regex(/[a-z]/, { message: "رمز عبور باید حداقل یک حرف کوچک داشته باشد" })
+      .regex(/[^A-Za-z0-9]/, {
+        message: "رمز عبور باید حداقل یک کاراکتر خاص داشته باشد",
+      }),
+
+    confirmPassword: z
+      .string()
+      .min(8, { message: "تکرار رمز عبور الزامی است" }),
   })
   .superRefine(({ password, confirmPassword }, ctx) => {
     if (confirmPassword !== password) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["confirmPassword"],
         message: "تطابق ندارد",
       });

@@ -3,19 +3,24 @@ import RahLogo from "@/assets/Images/rahLogo.svg";
 import UserInfo from "@/components/Profile/UserInfo";
 import UserPosts from "@/components/Profile/UserPosts";
 import { useQuery } from "@tanstack/react-query";
-import type { ProfileInfo } from "../../Types/Profile";
+import type { GetPostsResponse, ProfileInfo } from "../../Types/Profile";
 import profilePhoto from "../../assets/Images/profileAvatar.svg";
 import { useAuthStore } from "../../stores/authStore";
-export const backEndUrl = "http://localhost:3000";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CirclePlus, Menu } from "lucide-react";
 
+export const backEndUrl = "http://localhost:3000";
+
 function UserProfile() {
   const accessToken = useAuthStore((state) => state.accessToken);
 
-  const { data, isError, isSuccess } = useQuery({
-    queryKey: ["getProfileData"],
+  const {
+    data: userInfo,
+    isError: ErrorInfo,
+    isSuccess: SuccessInfo,
+  } = useQuery({
+    queryKey: ["getProfileInfo"],
     queryFn: async (): Promise<ProfileInfo> => {
       const response = await fetch(`${backEndUrl}/profile/getInfo`, {
         method: "GET",
@@ -28,15 +33,41 @@ function UserProfile() {
     },
     enabled: !!accessToken,
   });
-  if (isSuccess) {
-    console.log("Fetching was Successful", data);
+
+  const {
+    data: userPosts,
+    isError: ErrorPosts,
+    isSuccess: SuccessPosts,
+  } = useQuery({
+    queryKey: ["getProfilePosts"],
+    queryFn: async (): Promise<GetPostsResponse> => {
+      const response = await fetch(`${backEndUrl}/profile/getInfo`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+      return await response.json();
+    },
+    enabled: !!accessToken,
+  });
+
+  if (SuccessPosts) {
+    console.log("Fetching was Successful", userPosts);
+  }
+  if (ErrorPosts) {
+    console.log("Fetching profile userInfo failed");
   }
 
-  if (isError) {
-    console.log("Fetching profile data failed");
+  if (SuccessInfo) {
+    console.log("Fetching was Successful", userInfo);
+  }
+  if (ErrorInfo) {
+    console.log("Fetching profile userInfo failed");
   }
 
-  const profile = data ?? {
+  const profile = userInfo ?? {
     profilePhotoUrl: profilePhoto,
     username: "mahmz",
     firstName: "مهشید",

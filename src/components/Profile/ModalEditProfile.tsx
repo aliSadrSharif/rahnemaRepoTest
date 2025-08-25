@@ -65,7 +65,7 @@ export function ModalEditProfile() {
   }, [avatarFile]);
 
   const { data, isError, isSuccess, mutate } = useMutation({
-    mutationKey: ["getProfileData"],
+    mutationKey: ["getProfileInfo"],
     mutationFn: async (payload: EditProfileRequest) => {
       console.log("payload :", JSON.stringify(payload));
       const res = await fetch(`${backEndUrl}/Profile/editProfile`, {
