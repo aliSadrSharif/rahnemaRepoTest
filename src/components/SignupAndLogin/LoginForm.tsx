@@ -5,20 +5,17 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import clsx from "clsx";
 import { Eye, EyeOff, Mail } from "lucide-react";
 import { useState } from "react";
-
 import { Button } from "../ui/button";
-import { useProtectedMutation } from "../useProtectedMutation";
-import { useToken } from "../TokenContext";
-
 import type { FormFields, LoginResponse, LoginInputs } from "@/Types/Login";
 import { schema } from "../../Types/Login";
 import { useNavigate } from "react-router-dom";
+import { useAuthStore } from "../../stores/authStore";
+import { useMutation } from "@tanstack/react-query";
 
 function LoginForm() {
   const [showPwd, setShowPwd] = useState(false);
-  const { setAccessToken } = useToken()!;
-
   const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
@@ -29,38 +26,39 @@ function LoginForm() {
     mode: "onBlur",
   });
 
-  const {
-    mutate: login,
-    data,
-    status,
-    isError,
-    isSuccess,
-  } = useProtectedMutation({
-    url: "http://localhost:3000/login",
-    method: "POST",
+  const { data, isError, isPending, isSuccess, mutate, variables } =
+    useMutation({
+      mutationKey: ["loginMutate"],
+      mutationFn: async ({ emailOrUsername, password }: LoginInputs) => {
+        console.log(JSON.stringify({ emailOrUsername, password }));
+        const res = await fetch("http://localhost:3000/login", {
+          headers: { "Content-Type": "application/json" },
+          method: "POST",
+          body: JSON.stringify({ emailOrUsername, password }),
+          credentials: "include",
+        });
 
-    onError() {
-      setError("password", {
-        type: "manual",
-        message: "رمز عبور/نام کاربری اشتباه است",
-      });
-    },
+        if (!res.ok) {
+          throw new Error(data?.message);
+        }
+        return res.json();
+      },
+      onError: (error: LoginResponse) => {
+        setError("password", {
+          type: "manual",
+          message: error.message,
+        });
+      },
+      onSuccess: (data: LoginResponse) => {
+        const token = data.data?.accessToken;
+        console.log("Access Token:");
+        if (token) useAuthStore.getState().setAccessToken(token);
+        navigate("/Profile");
+      },
+    });
 
-    onSuccess(response: LoginResponse) {
-      const token = response.data?.accessToken;
-      if (token) {
-        setAccessToken(token);
-      }
-    },
-  });
-
-  const onSubmit: SubmitHandler<FormFields> = ({
-    emailOrUsername,
-    password,
-  }) => {
-    console.log("Logging in with:", { emailOrUsername, password });
-    login({ emailOrUsername, password });
-    navigate("/Profile"); //این جاش درست نیست باید توی onSuccess باشه
+  const onSubmit: SubmitHandler<FormFields> = (data) => {
+    mutate({ emailOrUsername: data.emailOrUsername, password: data.password });
   };
   if (isSuccess === true) {
     console.log(JSON.stringify(data.data));

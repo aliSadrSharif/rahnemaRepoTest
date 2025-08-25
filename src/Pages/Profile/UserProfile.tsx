@@ -3,9 +3,11 @@ import RahLogo from "@/assets/Images/rahLogo.svg";
 import UserInfo from "@/components/Profile/UserInfo";
 import UserPosts from "@/components/Profile/UserPosts";
 import { useQuery } from "@tanstack/react-query";
+import type { ProfileInfo } from "../../Types/Profile";
+import profilePhoto from "../../assets/Images/profileAvatar.svg";
+import { useAuthStore } from "../../stores/authStore";
+export const backEndUrl = "http://localhost:3000";
 import type { AccessToken } from "@/Types/Authentication";
-import type { ProfileInfo } from "@/Types/Profile";
-import profilePhoto from "@/assets/Images/profileAvatar.svg";
 import { useState } from "react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -13,22 +15,38 @@ import { CirclePlus, Menu } from "lucide-react";
 const API = "https://localhost"; //// move to env
 
 function UserProfile() {
-  const accessToken =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjJmNzFhYWNkLTY0MTAtNDYwMy1hNmY1LTZiMjBkNDViYTI4NCIsInVzZXJuYW1lIjoidGVzdHRlc3QiLCJlbWFpbCI6InRlc3R0ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc1NTg5MjkyMywiZXhwIjoxNzU1ODk2NTIzfQ.LUQLbuBnKTNPqZjy3U2dCeLJUPd4JRzUfdq_C9AUx5A";
+  const accessToken = useAuthStore((state) => state.accessToken);
 
-  const { data, isError, isPending, isSuccess } = useProfile(accessToken);
-  if (isPending) return <p>لطفا منتظر بمانید ...</p>;
-  if (isError || !data) {
-    console.log("Error fetching profile");
+  const { data, isError, isPending, isSuccess } = useQuery({
+    queryKey: ["getProfileData"],
+    queryFn: async (): Promise<ProfileInfo> => {
+      const response = await fetch(`${backEndUrl}/profile/getInfo`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+      return await response.json();
+    },
+    enabled: !!accessToken,
+  });
+  if (isSuccess) {
+    console.log("Fetching was Successful", data);
   }
 
-  const { profilePhotoUrl, username, firstName, lastName, userBio } = {
+  if (isError) {
+    console.log("Fetching profile data failed");
+  }
+
+  const profile = data ?? {
     profilePhotoUrl: profilePhoto,
     username: "mahmz",
     firstName: "مهشید",
     lastName: "منزه",
     userBio: " Lover, not a fighter, spreading ✌️all over the 🌎",
   };
+
   return (
     <Card className="h-screen">
       <CardHeader className="h-1/12 flex justify-between items-center border-b-2 border-[#A5A5A5] sm:border-none pb-4">
@@ -47,11 +65,11 @@ function UserProfile() {
         <div className="w-9/12 flex flex-col items mx-auto">
           <h1 className="mb-10 font-bold text-xl">صفحه من</h1>
           <UserInfo
-            profilePhotoUrl={data?.profilePhotoUrl ?? profilePhotoUrl}
-            username={data?.username ?? username}
-            firstName={data?.firstName ?? firstName}
-            lastName={data?.lastName ?? lastName}
-            userBio={data?.userBio ?? userBio}
+            profilePhotoUrl={profile.profilePhotoUrl}
+            username={profile.username}
+            firstName={profile.firstName}
+            lastName={profile.lastName}
+            userBio={profile.userBio}
           />
           <div className="border-b border-[#A5A5A5] my-7"></div>
           <UserPosts />
