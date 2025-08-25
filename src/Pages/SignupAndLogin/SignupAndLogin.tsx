@@ -1,8 +1,8 @@
 import { useState } from "react";
-import LoginForm from "../../components/SignupAndLogin/LoginForm";
-import SignupForm from "../../components/SignupAndLogin/SignupForm";
+import LoginForm from "@/components/SignupAndLogin/LoginForm";
+import SignupForm from "@/components/SignupAndLogin/SignupForm";
 import clsx from "clsx";
-import BaseLayout from "../../Layout/SignupAndLogin/BaseLayout";
+import BaseLayout from "@/Layout/SignupAndLogin/BaseLayout";
 
 const SignupAndLogin = () => {
   const [pageState, setPageState] = useState<"login" | "singup">("login");
