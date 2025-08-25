@@ -7,17 +7,14 @@ import type { ProfileInfo } from "../../Types/Profile";
 import profilePhoto from "../../assets/Images/profileAvatar.svg";
 import { useAuthStore } from "../../stores/authStore";
 export const backEndUrl = "http://localhost:3000";
-import type { AccessToken } from "@/Types/Authentication";
-import { useState } from "react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CirclePlus, Menu } from "lucide-react";
-const API = "https://localhost"; //// move to env
 
 function UserProfile() {
   const accessToken = useAuthStore((state) => state.accessToken);
 
-  const { data, isError, isPending, isSuccess } = useQuery({
+  const { data, isError, isSuccess } = useQuery({
     queryKey: ["getProfileData"],
     queryFn: async (): Promise<ProfileInfo> => {
       const response = await fetch(`${backEndUrl}/profile/getInfo`, {
