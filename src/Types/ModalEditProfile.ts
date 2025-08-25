@@ -15,25 +15,25 @@ export const schema = z
         if (val.length < 8) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "رمز عبور باید حداقل ۸ کاراکتر باشد",
+            error: "رمز عبور باید حداقل ۸ کاراکتر باشد",
           });
         }
         if (!/[A-Z]/.test(val)) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "حداقل یک حرف بزرگ لازم است",
+            error: "حداقل یک حرف بزرگ لازم است",
           });
         }
         if (!/[a-z]/.test(val)) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "حداقل یک حرف کوچک لازم است",
+            error: "حداقل یک حرف کوچک لازم است",
           });
         }
         if (!/[^A-Za-z0-9]/.test(val)) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "حداقل یک کاراکتر خاص لازم است",
+            error: "حداقل یک کاراکتر خاص لازم است",
           });
         }
       }),
@@ -47,7 +47,7 @@ export const schema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ["confirmPassword"],
-        message: "تطابق ندارد",
+        error: "تطابق ندارد",
       });
     }
   });
