@@ -31,12 +31,13 @@ export interface LoginInputs {
   emailOrUsername: string;
   password: string;
 }
-export interface LoginResponse {
+export interface APIResponse<T> {
   status: string;
   message: string;
-  data?: {
-    accessToken: string;
-  };
+  data?: T;
+}
+export interface LoginResponse {
+  accessToken: string;
 }
 
 export type FormFields = z.infer<typeof schema>;

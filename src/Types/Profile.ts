@@ -6,6 +6,14 @@ export interface ProfileInfo {
   userBio?: string;
 }
 
+export interface GetProfileInfoResponse {
+  profilePhotoUrl?: string;
+  username: string;
+  firstName?: string;
+  lastName?: string;
+  userBio?: string;
+}
+
 export interface EditProfileRequest {
   profilePhotoUrl?: string;
   firstName?: string;

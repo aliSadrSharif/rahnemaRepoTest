@@ -19,16 +19,11 @@ import clsx from "clsx";
 import errorIcon from "@/assets/Images/errorIcon.svg";
 import { schema } from "@/Types/ModalEditProfile";
 import type { FormValues } from "@/Types/ModalEditProfile";
+import type { EditProfileRequest } from "@/Types/Profile";
+import { useEditProfile } from "@/Pages/Profile/api/useEditProfile";
 import { useAuthStore } from "@/stores/authStore";
-import { useMutation } from "@tanstack/react-query";
-import type {
-  EditProfileRequest,
-  EditProfileResponse,
-  ProfileInfo,
-} from "@/Types/Profile";
-import { backEndUrl } from "@/Pages/Profile/UserProfile";
+
 export function ModalEditProfile() {
-  const accessToken = useAuthStore((state) => state.accessToken);
   const [showPwd, setShowPwd] = useState(false);
   const [showPwd2, setShowPwd2] = useState(false);
 
@@ -38,6 +33,7 @@ export function ModalEditProfile() {
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
+  const accessToken = useAuthStore((state) => state.accessToken);
   const {
     register,
     handleSubmit,
@@ -64,28 +60,14 @@ export function ModalEditProfile() {
     return () => URL.revokeObjectURL(url);
   }, [avatarFile]);
 
-  const { data, isError, isSuccess, mutate } = useMutation({
-    mutationKey: ["getProfileInfo"],
-    mutationFn: async (payload: EditProfileRequest) => {
-      console.log("payload :", JSON.stringify(payload));
-      const res = await fetch(`${backEndUrl}/Profile/editProfile`, {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`,
-        },
-        method: "POST",
-        body: JSON.stringify(payload),
-        credentials: "include",
-      });
+  const { data, isError, isSuccess, mutate } = useEditProfile();
 
-      if (isSuccess) {
-        console.log("پروفایل شما با موفقیت ویرایش شد");
-      }
-      if (isError) {
-        console.log(" ویرایش پروفایل موفقیت آمیز نبود");
-      }
-    },
-  });
+  if (isSuccess) {
+    console.log("پروفایل شما با موفقیت ویرایش شد");
+  }
+  if (isError) {
+    console.log(" ویرایش پروفایل موفقیت آمیز نبود");
+  }
 
   const onSubmit = (data: FormValues) => {
     const cleaned: Record<string, unknown> = {};
@@ -95,6 +77,7 @@ export function ModalEditProfile() {
     if (avatarFile)
       cleaned.avatarFile = { name: avatarFile.name, size: avatarFile.size };
     console.log("EditProfile payload:", cleaned);
+
     setSavedOnce(true);
     const payload: EditProfileRequest = {
       profilePhotoUrl: data.profilePhotoUrl,

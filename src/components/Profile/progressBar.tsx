@@ -1,13 +1,13 @@
 import { useState } from "react";
 import blackTik from "../../assets/Images/blackTik.svg";
 import captionDot from "../../assets/Images/captionDot.svg";
-import settingIcon from "../../assets/Images/settingIcon.svg";
+
 import { cn } from "@/lib/utils";
 
 type Stages = 1 | 2 | 3;
 
 function progressBar() {
-  const [stage, setStage] = useState<Stages>(1);
+  const [stage, setStage] = useState<Stages>(3);
   return (
     <div className="w-42 h-20 flex items-center">
       <div className="flex flex-col gap-1 items-center">
@@ -19,7 +19,7 @@ function progressBar() {
         >
           <img
             className={cn("w-full h-full ", stage >= 1 ? "block" : "hidden")}
-            src={stage >= 1 ? blackTik : ""}
+            src={stage === 1 ? captionDot : blackTik}
           />
         </div>
         <span
@@ -46,7 +46,7 @@ function progressBar() {
         >
           <img
             className={cn("w-full h-full ", stage >= 2 ? "block" : "hidden")}
-            src={stage >= 2 ? captionDot : ""}
+            src={stage > 1 && stage === 2 ? captionDot : blackTik}
           />
         </div>
         <span
@@ -73,7 +73,7 @@ function progressBar() {
         >
           <img
             className={cn("w-full h-full ", stage >= 3 ? "block" : "hidden")}
-            src={stage >= 3 ? settingIcon : ""}
+            src={stage > 2 && stage === 3 ? captionDot : ""}
           />
         </div>
         <span

@@ -6,11 +6,11 @@ import clsx from "clsx";
 import { Eye, EyeOff, Mail } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../ui/button";
-import type { FormFields, LoginResponse, LoginInputs } from "@/Types/Login";
+import type { FormFields } from "@/Types/Login";
 import { schema } from "../../Types/Login";
 import { useNavigate } from "react-router-dom";
-import { useAuthStore } from "../../stores/authStore";
-import { useMutation } from "@tanstack/react-query";
+import { useLoginApi } from "@/Pages/SignupAndLogin/api/useLoginRequest";
+import { useAuthStore } from "@/stores/authStore";
 
 function LoginForm() {
   const [showPwd, setShowPwd] = useState(false);
@@ -26,42 +26,54 @@ function LoginForm() {
     mode: "onBlur",
   });
 
-  const { data, isError, isSuccess, mutate } = useMutation({
-    mutationKey: ["loginMutate"],
-    mutationFn: async ({ emailOrUsername, password }: LoginInputs) => {
-      console.log(JSON.stringify({ emailOrUsername, password }));
-      const res = await fetch("http://localhost:3000/login", {
-        headers: { "Content-Type": "application/json" },
-        method: "POST",
-        body: JSON.stringify({ emailOrUsername, password }),
-        credentials: "include",
-      });
+  const { data, isError, isSuccess, mutate: loginApi } = useLoginApi();
 
-      if (!res.ok) {
-        throw new Error(data?.message);
-      }
-      return res.json();
-    },
-    onError: (error: LoginResponse) => {
-      setError("password", {
-        type: "manual",
-        message: error.message,
-      });
-    },
-    onSuccess: (data: LoginResponse) => {
-      const token = data.data?.accessToken;
-      console.log("Access Token:");
-      if (token) useAuthStore.getState().setAccessToken(token);
-      navigate("/Profile");
-    },
-  });
+  //     if (!res.ok) {
+  //       throw new Error(data?.message);
+  //     }
+  //     return res.json();
+  //   },
+  //   onError: (error: LoginResponse) => {
+  //     setError("password", {
+  //       type: "manual",
+  //       message: error.message,
+  //     });
+  //   },
+  //   onSuccess: (data: LoginResponse) => {
+  //     const token = data.data?.accessToken;
+  //     console.log("Access Token:");
+  //     if (!token) {
+  //       throw "error";
+  //     }
+  //     if (token) useAuthStore.getState().setAccessToken(token);
+  //     localStorage.setItem("Token", token);
+  //     navigate("/Profile");
+  //   },
+  // });
 
   const onSubmit: SubmitHandler<FormFields> = (data) => {
-    mutate({ emailOrUsername: data.emailOrUsername, password: data.password });
+    loginApi(
+      { emailOrUsername: data.emailOrUsername, password: data.password },
+      {
+        onSuccess: (response) => {
+          console.log("Login success", response);
+          if (response.data) {
+            const token = response.data?.accessToken;
+            if (token) useAuthStore.getState().setAccessToken(token);
+            navigate("/profile");
+          } else {
+            setError("password", {
+              type: "manual",
+              message: "نام کاربری یا رمز عبور اشتباه است ",
+            });
+          }
+        },
+        onError: (error) => {
+          console.log("error :", error);
+        },
+      }
+    );
   };
-  if (isSuccess === true) {
-    console.log(JSON.stringify(data.data));
-  }
   return (
     <div className="flex flex-col mb-16 w-80 h-full mt-6">
       <form className="flex flex-col gap-3" onSubmit={handleSubmit(onSubmit)}>
