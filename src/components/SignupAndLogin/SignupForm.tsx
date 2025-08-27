@@ -9,12 +9,14 @@ import { Eye, EyeOff, Mail, User } from "lucide-react";
 import clsx from "clsx";
 import errorIcon from "../../assets/Images/errorIcon.svg";
 import { schema } from "@/Types/Signup";
-import { useMutation } from "@tanstack/react-query";
-import type { SignupInputs, SignupResponse, FormFields } from "@/Types/Signup";
+import type { FormFields } from "@/Types/Signup";
+import { useSignupRequest } from "../../Pages/SignupAndLogin/api/useSignupRequest";
+import { useLoginSignupStore } from "@/stores/login&Signup";
 
 export default function SignupForm() {
   const [showPwd, setShowPwd] = useState(false);
   const [showPwd2, setShowPwd2] = useState(false);
+  const setPageState = useLoginSignupStore((state) => state.setpageState);
 
   const {
     register,
@@ -26,46 +28,27 @@ export default function SignupForm() {
     mode: "onChange",
   });
 
-  const { data, isError, isPending, isSuccess, mutate, variables } =
-    useMutation({
-      mutationKey: ["loginMutate"],
-      mutationFn: async ({ username, email, password }: SignupInputs) => {
-        console.log(JSON.stringify({ username, email, password }));
-        const res = await fetch("http://localhost:3000/register", {
-          method: "POST",
-          // credentials :  ,
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ username, email, password }),
-          credentials: "include",
-        });
-
-        if (!res.ok) {
-          throw new Error(data?.message);
-        } else {
-          console.log("Registration successful");
-          return res.json();
-        }
-      },
-      onError: (error: SignupResponse) => {
-        // TODO : handling diffrent types of errors
-
-        // should front handle the messages or back ?
-        console.log(error.message);
-      },
-      onSuccess: (data: SignupResponse) => {
-        // TODO : storing the access token
-        console.log(data.message);
-      },
-    });
+  const {
+    data,
+    isError,
+    isPending,
+    isSuccess,
+    mutate: signUp,
+  } = useSignupRequest();
 
   const onSubmit: SubmitHandler<FormFields> = (data) => {
-    const { confirmPassword, ...payload } = data;
-    console.log("Signup payload:", payload);
-    mutate({
-      username: data.username,
-      email: data.email,
-      password: data.password,
-    });
+    signUp(
+      { username: data.username, email: data.email, password: data.password },
+      {
+        onSuccess: (response) => {
+          console.log("Registration success", response);
+          setPageState("login");
+        },
+        onError: (error) => {
+          console.error("Error during signup:", error);
+        },
+      }
+    );
     reset();
   };
 

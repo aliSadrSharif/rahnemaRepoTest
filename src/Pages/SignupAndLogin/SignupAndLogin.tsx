@@ -1,18 +1,19 @@
-import { useState } from "react";
 import LoginForm from "@/components/SignupAndLogin/LoginForm";
 import SignupForm from "@/components/SignupAndLogin/SignupForm";
 import clsx from "clsx";
 import BaseLayout from "@/Layout/SignupAndLogin/BaseLayout";
-
+import { useLoginSignupStore } from "../../stores/login&Signup";
 const SignupAndLogin = () => {
-  const [pageState, setPageState] = useState<"login" | "singup">("login");
+  const pageState = useLoginSignupStore((state) => state.pageState);
+  const setPageState = useLoginSignupStore((state) => state.setpageState);
+
   return (
     <BaseLayout>
       <div className="flex flex-col">
         <div className="flex gap-6 z-10 justify-center">
           <h1
             className={clsx("cursor-pointer", {
-              "text-[#A5A5A5]": pageState === "singup",
+              "text-[#A5A5A5]": pageState === "signup",
               "text-black": pageState === "login",
             })}
             onClick={() => {
@@ -26,10 +27,10 @@ const SignupAndLogin = () => {
           <h1
             className={clsx("cursor-pointer", {
               "text-[#A5A5A5]": pageState === "login",
-              "text-black": pageState === "singup",
+              "text-black": pageState === "signup",
             })}
             onClick={() => {
-              setPageState("singup");
+              setPageState("signup");
             }}
           >
             ثبت نام
