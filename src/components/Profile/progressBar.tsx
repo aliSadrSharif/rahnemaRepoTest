@@ -9,7 +9,7 @@ type Stages = 1 | 2 | 3;
 function ProgressBar() {
   const [stage, setStage] = useState<Stages>(3);
   return (
-    <div className="w-full h-full flex items-center">
+    <div className="w-full h-full flex items-center justify-center">
       <div className="flex flex-col gap-1 items-center">
         <div
           className={cn(

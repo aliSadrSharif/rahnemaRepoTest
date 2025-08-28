@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { CirclePlus } from "lucide-react";
 import ProgressBar from "./progressBar";
+import PhotoUploader from "./PhotoUploader";
 
 export default function ModalEditProfile() {
   return (
@@ -22,17 +23,13 @@ export default function ModalEditProfile() {
         </Button>
       </DialogTrigger>
       <DialogContent className="w-full h-full sm:w-6/12 sm:h-8/12 flex flex-col">
-        <DialogHeader className="h-5/12">
-          <DialogTitle className="w-full h-full bg-emerald-300 flex justify-center">
-            <div>
-              <ProgressBar />
-            </div>
+        <DialogHeader className="h-5/12 flex justify-center items-center">
+          <DialogTitle className="w-full h-ful ">
+            <ProgressBar />
           </DialogTitle>
         </DialogHeader>
-        <div className="w-full h-full bg-blue-300">
-          {/* body */}
-
-          {/* endbody */}
+        <div className="w-full h-full ">
+          <PhotoUploader />
         </div>
         <DialogFooter className="flex flex-row justify-between gap-4 h-2/12 sm:border-none border-t-2 border-slate-300 pt-3">
           <DialogClose asChild>
