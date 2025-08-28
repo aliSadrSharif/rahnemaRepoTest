@@ -16,11 +16,11 @@ import NewPostCaption from "./NewPostCaption";
 import { useState } from "react";
 import type { Stages } from "../../Types/Profile";
 import { useNewPost } from "@/Pages/Profile/api/useNewPost";
-import { useNewPostCaption, useNewPostPhotos } from "@/Stores/newPostStore";
+import { useNewPostCaption, useNewPostPhotos } from "@/Stores/NewPostStore";
 
 export default function ModalEditProfile() {
   const [stage, setStage] = useState<Stages>(1);
-  const { images } = useNewPostPhotos();
+  const { images, resetImages } = useNewPostPhotos();
   const { caption } = useNewPostCaption();
   const { data, isError, isSuccess, mutate: createPost } = useNewPost();
 
@@ -33,6 +33,11 @@ export default function ModalEditProfile() {
       };
       createPost(payload);
     }
+  };
+
+  const handleRegret = () => {
+    resetImages();
+    console.log(images.length);
   };
   return (
     <Dialog>
@@ -53,7 +58,10 @@ export default function ModalEditProfile() {
         </div>
         <DialogFooter className="flex flex-row justify-between gap-4 h-2/12 sm:border-none border-t-2 border-slate-300 pt-3">
           <DialogClose asChild>
-            <Button className="bg-white hover:bg-slate-200 text-black">
+            <Button
+              onClick={handleRegret}
+              className="bg-white hover:bg-slate-200 text-black"
+            >
               پشیمون شدم
             </Button>
           </DialogClose>

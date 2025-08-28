@@ -1,7 +1,7 @@
 import React from "react";
 import remove from "../../assets/Images/removeUploadedPhoto.svg";
 import camera from "../../assets/Images/camera.svg";
-import { useNewPostPhotos } from "@/Stores/newPostStore";
+import { useNewPostPhotos } from "@/Stores/NewPostStore";
 const PhotoUploader = () => {
   const { images, addImages, removeImage } = useNewPostPhotos();
 
@@ -13,7 +13,7 @@ const PhotoUploader = () => {
 
   return (
     <div className="photo-uploader">
-      <div className="grid grid-cols-3 gap-4 mt-4">
+      <div className="grid grid-cols-3 gap-4 mt-4 [direction:rtl]">
         <label className="relative w-28 h-28 rounded-full border border-[#ffa45a]/40 overflow-hidden hover:cursor-pointer grid place-items-center">
           <img
             src={camera}
