@@ -58,7 +58,9 @@ function UserProfile() {
       </CardHeader>
       <CardContent className="flex sm:flex-row flex-col justify-between h-full gap-4">
         <div className=" basis-xs min-w-[20%] border h-full bg-[#FFFFFF] border-[#A5A5A5] rounded-3xl hidden sm:flex sm:flex-col">
-          <ProfileSidebar />
+          <div className="h-full">
+            <ProfileSidebar />
+          </div>
         </div>
         <div className="w-9/12 flex flex-col items mx-auto">
           <h1 className="mb-10 font-bold text-xl">صفحه من</h1>

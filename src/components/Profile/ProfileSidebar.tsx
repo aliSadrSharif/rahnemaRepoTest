@@ -1,5 +1,11 @@
+import Navbar from "./Navbar";
+
 function ProfileSidebar() {
-  return <></>;
+  return (
+    <>
+      <Navbar />
+    </>
+  );
 }
 
 export default ProfileSidebar;
