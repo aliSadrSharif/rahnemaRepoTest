@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 
 type Stages = 1 | 2 | 3;
 
-function progressBar() {
+function ProgressBar() {
   const [stage, setStage] = useState<Stages>(3);
   return (
-    <div className="w-42 h-20 flex items-center">
+    <div className="w-full h-full flex items-center">
       <div className="flex flex-col gap-1 items-center">
         <div
           className={cn(
@@ -89,4 +89,4 @@ function progressBar() {
   );
 }
 
-export default progressBar;
+export default ProgressBar;
