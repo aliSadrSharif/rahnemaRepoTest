@@ -1,7 +1,7 @@
 import type { SignupInputs } from "@/Types/Signup";
 import { useMutation } from "@tanstack/react-query";
 import type { SignupResponse } from "@/Types/Signup";
-import { API_URL } from "@/config/API_Url";
+import { API_URL } from "@/Config/Api_url";
 export const useSignupRequest = () =>
   useMutation<SignupResponse, Error, SignupInputs>({
     mutationKey: ["loginMutate"],

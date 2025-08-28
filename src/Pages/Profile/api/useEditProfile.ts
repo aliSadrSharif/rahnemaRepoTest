@@ -1,7 +1,7 @@
 import type { EditProfileRequest, EditProfileResponse } from "@/Types/Profile";
 import { useMutation } from "@tanstack/react-query";
-import { API_URL } from "@/config/API_Url";
-import { useAuthStore } from "@/stores/authStore";
+import { API_URL } from "@/Config/Api_url";
+import { useAuthStore } from "@/Stores/authStore";
 import type { APIResponse } from "@/Types/Login";
 export const useEditProfile = () => {
   const accessToken = useAuthStore((state) => state.accessToken);

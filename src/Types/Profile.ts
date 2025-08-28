@@ -41,3 +41,7 @@ export interface GetPostsResponse {
     posts: Post[];
   };
 }
+export interface IProgressBar {
+  stage: Stages;
+}
+export type Stages = 1 | 2 | 3;

@@ -9,7 +9,7 @@ import { useGetUserPosts } from "./api/useGetUserPosts";
 import { Menu } from "lucide-react";
 import ModalNewPost from "@/components/Profile/ModalNewPost";
 
-export const backEndUrl = "http://localhost:3000";
+
 
 function UserProfile() {
   const {

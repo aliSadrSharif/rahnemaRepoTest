@@ -11,7 +11,7 @@ import errorIcon from "../../assets/Images/errorIcon.svg";
 import { schema } from "@/Types/Signup";
 import type { FormFields } from "@/Types/Signup";
 import { useSignupRequest } from "../../Pages/SignupAndLogin/api/useSignupRequest";
-import { useLoginSignupStore } from "@/stores/login&Signup";
+import { useLoginSignupStore } from "@/Stores/LoginAndSignupStore";
 
 export default function SignupForm() {
   const [showPwd, setShowPwd] = useState(false);
