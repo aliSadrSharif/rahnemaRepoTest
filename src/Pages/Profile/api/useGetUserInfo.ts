@@ -1,8 +1,8 @@
 import type { ProfileInfo } from "@/Types/Profile";
 import { useQuery } from "@tanstack/react-query";
 import type { APIResponse } from "@/Types/Login";
-import { useAuthStore } from "@/stores/authStore";
-import { API_URL } from "@/config/API_Url";
+import { useAuthStore } from "@/Stores/authStore";
+import { API_URL } from "@/Config/Api_url";
 export const useGetUserInfo = () => {
   const accessToken = useAuthStore((state) => state.accessToken);
   return useQuery<APIResponse<ProfileInfo>>({

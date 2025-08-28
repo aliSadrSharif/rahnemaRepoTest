@@ -10,7 +10,7 @@ import type { FormFields } from "@/Types/Login";
 import { schema } from "../../Types/Login";
 import { useNavigate } from "react-router-dom";
 import { useLoginApi } from "@/Pages/SignupAndLogin/api/useLoginRequest";
-import { useAuthStore } from "@/stores/authStore";
+import { useAuthStore } from "@/Stores/AuthStore";
 
 function LoginForm() {
   const [showPwd, setShowPwd] = useState(false);
@@ -27,29 +27,6 @@ function LoginForm() {
   });
 
   const { data, isError, isSuccess, mutate: loginApi } = useLoginApi();
-
-  //     if (!res.ok) {
-  //       throw new Error(data?.message);
-  //     }
-  //     return res.json();
-  //   },
-  //   onError: (error: LoginResponse) => {
-  //     setError("password", {
-  //       type: "manual",
-  //       message: error.message,
-  //     });
-  //   },
-  //   onSuccess: (data: LoginResponse) => {
-  //     const token = data.data?.accessToken;
-  //     console.log("Access Token:");
-  //     if (!token) {
-  //       throw "error";
-  //     }
-  //     if (token) useAuthStore.getState().setAccessToken(token);
-  //     localStorage.setItem("Token", token);
-  //     navigate("/Profile");
-  //   },
-  // });
 
   const onSubmit: SubmitHandler<FormFields> = (data) => {
     loginApi(

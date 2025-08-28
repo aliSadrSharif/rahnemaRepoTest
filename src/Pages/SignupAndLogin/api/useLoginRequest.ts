@@ -1,4 +1,4 @@
-import { API_URL } from "@/config/API_Url";
+import { API_URL } from "@/Config/Api_url";
 import type { APIResponse, LoginInputs, LoginResponse } from "@/Types/Login";
 import { useMutation } from "@tanstack/react-query";
 

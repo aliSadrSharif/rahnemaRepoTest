@@ -1,41 +1,25 @@
-import React, { useState } from "react";
+import React from "react";
 import remove from "../../assets/Images/removeUploadedPhoto.svg";
 import camera from "../../assets/Images/camera.svg";
-
+import { useNewPostPhotos } from "@/Stores/NewPostStore";
 const PhotoUploader = () => {
-  const [images, setImages] = useState<{ url: string; file: File }[]>([]);
+  const { images, addImages, removeImage } = useNewPostPhotos();
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
-
-    const newFiles = Array.from(e.target.files).map((file) => ({
-      file,
-      url: URL.createObjectURL(file),
-    }));
-
-    setImages((prev) => [...prev, ...newFiles]);
-
+    addImages(Array.from(e.target.files));
     e.target.value = "";
-  };
-
-  const removeImage = (index: number) => {
-    setImages((prev) => {
-      URL.revokeObjectURL(prev[index].url);
-      return prev.filter((_, i) => i !== index);
-    });
   };
 
   return (
     <div className="photo-uploader">
-      <div className="grid grid-cols-3 gap-4 mt-4">
+      <div className="grid grid-cols-3 gap-4 mt-4 [direction:rtl]">
         <label className="relative w-28 h-28 rounded-full border border-[#ffa45a]/40 overflow-hidden hover:cursor-pointer grid place-items-center">
-          {/* Camera icon as an actual <img> */}
           <img
             src={camera}
             alt="Add photo"
             className="w-10 h-10 pointer-events-none"
           />
-
           <input
             type="file"
             accept="image/*"
@@ -45,13 +29,13 @@ const PhotoUploader = () => {
           />
         </label>
 
-        {images.map((img, index) => (
+        {images.map((file, index) => (
           <div
             key={index}
             className="relative w-28 h-28 rounded overflow-hidden"
           >
             <img
-              src={img.url}
+              src={URL.createObjectURL(file)}
               alt={`preview-${index}`}
               className="w-full h-full object-cover rounded-3xl"
             />

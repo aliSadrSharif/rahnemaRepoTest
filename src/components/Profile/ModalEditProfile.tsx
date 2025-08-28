@@ -21,7 +21,6 @@ import { schema } from "@/Types/ModalEditProfile";
 import type { FormValues } from "@/Types/ModalEditProfile";
 import type { EditProfileRequest } from "@/Types/Profile";
 import { useEditProfile } from "@/Pages/Profile/api/useEditProfile";
-import { useAuthStore } from "@/stores/authStore";
 
 export function ModalEditProfile() {
   const [showPwd, setShowPwd] = useState(false);
@@ -33,7 +32,6 @@ export function ModalEditProfile() {
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const accessToken = useAuthStore((state) => state.accessToken);
   const {
     register,
     handleSubmit,
