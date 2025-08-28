@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const schema = z
   .object({
-    profilePhotoUrl: z.string().optional(),
+    profilePhoto: z.string().optional(),
     firstName: z.string().trim().optional(),
     lastName: z.string().trim().optional(),
     email: z.string().trim().email("ایمیل معتبر نیست").optional(),
@@ -15,25 +15,25 @@ export const schema = z
         if (val.length < 8) {
           ctx.addIssue({
             code: "custom",
-            error: "رمز عبور باید حداقل ۸ کاراکتر باشد",
+            message: "رمز عبور باید حداقل ۸ کاراکتر باشد",
           });
         }
         if (!/[A-Z]/.test(val)) {
           ctx.addIssue({
             code: "custom",
-            error: "حداقل یک حرف بزرگ لازم است",
+            message: "حداقل یک حرف بزرگ لازم است",
           });
         }
         if (!/[a-z]/.test(val)) {
           ctx.addIssue({
             code: "custom",
-            error: "حداقل یک حرف کوچک لازم است",
+            message: "حداقل یک حرف کوچک لازم است",
           });
         }
         if (!/[^A-Za-z0-9]/.test(val)) {
           ctx.addIssue({
             code: "custom",
-            error: "حداقل یک کاراکتر خاص لازم است",
+            message: "حداقل یک کاراکتر خاص لازم است",
           });
         }
       }),
@@ -47,7 +47,7 @@ export const schema = z
       ctx.addIssue({
         code: "custom",
         path: ["confirmPassword"],
-        error: "تطابق ندارد",
+        message: "تطابق ندارد",
       });
     }
   });

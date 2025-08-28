@@ -1,5 +1,5 @@
 export interface ProfileInfo {
-  profilePhotoUrl?: string; // Not sure
+  profilePhoto?: string; // Not sure
   username: string;
   firstName?: string;
   lastName?: string;
@@ -7,7 +7,7 @@ export interface ProfileInfo {
 }
 
 export interface GetProfileInfoResponse {
-  profilePhotoUrl?: string;
+  profilePhoto?: string;
   username: string;
   firstName?: string;
   lastName?: string;
@@ -15,7 +15,7 @@ export interface GetProfileInfoResponse {
 }
 
 export interface EditProfileRequest {
-  profilePhotoUrl?: string;
+  profilePhoto?: string;
   firstName?: string;
   lastName?: string;
   email?: string;

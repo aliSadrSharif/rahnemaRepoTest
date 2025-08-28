@@ -80,7 +80,7 @@ export function ModalEditProfile() {
 
     setSavedOnce(true);
     const payload: EditProfileRequest = {
-      profilePhotoUrl: data.profilePhotoUrl,
+      profilePhoto: data.profilePhoto,
       firstName: data.firstName,
       lastName: data.lastName,
       email: data.email,

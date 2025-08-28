@@ -1,14 +1,22 @@
-// stores/authStore.ts
 import { create } from "zustand";
+import { persist, createJSONStorage } from "zustand/middleware";
 
-interface AuthState {
+type AuthState = {
   accessToken: string;
   setAccessToken: (token: string) => void;
-  // clearAccessToken: () => void;
-}
+  clearAccessToken: () => void;
+};
 
-export const useAuthStore = create<AuthState>((set) => ({
-  accessToken: "",
-  setAccessToken: (token) => set({ accessToken: token }),
-  // clearAccessToken: () => set({ accessToken: null }),
-}));
+export const useAuthStore = create<AuthState>()(
+  persist(
+    (set) => ({
+      accessToken: "",
+      setAccessToken: (token) => set({ accessToken: token }),
+      clearAccessToken: () => set({ accessToken: "" }),
+    }),
+    {
+      name: "auth-storage",
+      storage: createJSONStorage(() => localStorage),
+    }
+  )
+);

@@ -6,7 +6,6 @@ export const useSignupRequest = () =>
   useMutation<SignupResponse, Error, SignupInputs>({
     mutationKey: ["loginMutate"],
     mutationFn: async (data: SignupInputs) => {
-      console.log(JSON.stringify(data));
       const res = await fetch(`${API_URL}/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

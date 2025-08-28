@@ -2,7 +2,7 @@ import type { ProfileInfo } from "@/Types/Profile";
 import UserInfoDetail from "./UserInfoDetail";
 import { ModalEditProfile } from "./ModalEditProfile";
 function UserInfo({
-  profilePhotoUrl,
+  profilePhoto,
   username,
   firstName,
   lastName,
@@ -11,7 +11,7 @@ function UserInfo({
   return (
     <div className="flex items-center gap-4 sm:flex-row sm:justify-between flex-col">
       <UserInfoDetail
-        profilePhotoUrl={profilePhotoUrl}
+        profilePhoto={profilePhoto}
         username={username}
         firstName={firstName}
         lastName={lastName}
