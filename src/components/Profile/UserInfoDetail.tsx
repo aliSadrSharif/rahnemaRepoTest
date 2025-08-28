@@ -2,7 +2,7 @@ import ProfilePhoto from "@/assets/Images/profileAvatar.svg";
 import type { ProfileInfo } from "@/Types/Profile";
 
 function UserInfoDetail({
-  profilePhotoUrl,
+  profilePhoto,
   username,
   firstName,
   lastName,
@@ -10,7 +10,7 @@ function UserInfoDetail({
 }: ProfileInfo) {
   return (
     <div className="flex items-center gap-6">
-      <img src={profilePhotoUrl} className="w-3/12 h-auto rounded-3xl" />
+      <img src={profilePhoto} className="w-3/12 h-auto rounded-3xl" />
       <div className="flex flex-col w-11/12 gap-3 ">
         <div className="flex  items-center gap-1 pt-3 sm:p-0">
           <div className=" font-bold text-xl">

@@ -39,7 +39,7 @@ function UserProfile() {
   }
 
   const profile = userInfo?.data ?? {
-    profilePhotoUrl: profilePhoto,
+    profilePhoto: profilePhoto,
     username: "mahmz",
     firstName: "مهشید",
     lastName: "منزه",
@@ -64,7 +64,7 @@ function UserProfile() {
         <div className="w-9/12 flex flex-col items mx-auto">
           <h1 className="mb-10 font-bold text-xl">صفحه من</h1>
           <UserInfo
-            profilePhotoUrl={profile.profilePhotoUrl}
+            profilePhoto={profile.profilePhoto}
             username={profile.username}
             firstName={profile.firstName}
             lastName={profile.lastName}

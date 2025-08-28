@@ -3,7 +3,9 @@ import SignupForm from "@/components/SignupAndLogin/SignupForm";
 import clsx from "clsx";
 import BaseLayout from "@/Layout/SignupAndLogin/BaseLayout";
 import { useLoginSignupStore } from "../../stores/login&Signup";
+
 const SignupAndLogin = () => {
+
   const pageState = useLoginSignupStore((state) => state.pageState);
   const setPageState = useLoginSignupStore((state) => state.setpageState);
 
