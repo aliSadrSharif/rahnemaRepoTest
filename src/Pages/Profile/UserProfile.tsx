@@ -9,27 +9,12 @@ import { useGetUserPosts } from "./api/useGetUserPosts";
 import { Menu } from "lucide-react";
 import ModalNewPost from "@/components/Profile/ModalNewPost";
 
-
-
 function UserProfile() {
   const {
     data: userInfo,
     isError: ErrorInfo,
     isSuccess: SuccessInfo,
   } = useGetUserInfo();
-
-  const {
-    data: userPosts,
-    isError: ErrorPosts,
-    isSuccess: SuccessPosts,
-  } = useGetUserPosts();
-
-  if (SuccessPosts) {
-    console.log("Fetching Posts was Successful", userPosts);
-  }
-  if (ErrorPosts) {
-    console.log("Fetching Posts failed");
-  }
 
   if (SuccessInfo) {
     console.log("Fetching Profile Info Successful", userInfo);
@@ -47,7 +32,7 @@ function UserProfile() {
   };
 
   return (
-    <Card className="h-screen">
+    <Card className="h-full">
       <CardHeader className="h-1/12 max-w-screen flex justify-between items-center border-b-2 border-[#A5A5A5] sm:border-none pb-4">
         <div className="basis-xs w-full h-full hidden sm:flex">
           <ModalNewPost />

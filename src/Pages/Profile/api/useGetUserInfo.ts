@@ -1,12 +1,12 @@
 import type { ProfileInfo } from "@/Types/Profile";
 import { useQuery } from "@tanstack/react-query";
 import type { APIResponse } from "@/Types/Login";
-import { useAuthStore } from "@/Stores/authStore";
+import { useAuthStore } from "@/Stores/AuthStore";
 import { API_URL } from "@/Config/Api_url";
 export const useGetUserInfo = () => {
   const accessToken = useAuthStore((state) => state.accessToken);
   return useQuery<APIResponse<ProfileInfo>>({
-    queryKey: ["getProfileInfo"],
+    queryKey: ["getUserInfo"],
     queryFn: async () => {
       const res = await fetch(`${API_URL}/profile/getInfo`, {
         method: "GET",

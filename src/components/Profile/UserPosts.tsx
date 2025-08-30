@@ -1,11 +1,27 @@
+import { useGetUserPosts } from "@/Pages/Profile/api/useGetUserPosts";
+
 function UserPosts() {
+  const {
+    data: userPosts,
+    isError: ErrorPosts,
+    isSuccess: SuccessPosts,
+  } = useGetUserPosts();
+
+  if (SuccessPosts) {
+    console.log("Fetching Posts was Successful", userPosts);
+  }
+  if (ErrorPosts) {
+    console.log("Fetching Posts failed");
+  }
+console.log(userPosts?.data?.posts)
   return (
-    <div className="w-full h-full border border-[#A5A5A5] rounded-3xl flex justify-center items-center ">
-      {/* <span>هنوز هیچ پستی توی صفحه ات نذاشتی! بجنب تا دیر نشده</span> */}
-      {/* <ProgressBar /> */}
-      {/* <PhotoUploader /> */}
+    <div className="w-full flex flex-row flex-wrap h-full rounded-3xl  ">
+      {userPosts?.data?.posts.map((post, index) => (
+        <div key={index} className="w-38 h-38 min-w-38 min-h-38 md:w-76 md:h-76 basis-1/3">
+          <img src={post.photoLink} className="w-full h-full rounded-3xl px-2 py-2 aspect-square " />
+        </div>
+      ))}
     </div>
   );
 }
-
 export default UserPosts;

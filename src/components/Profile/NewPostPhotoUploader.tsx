@@ -9,6 +9,7 @@ const PhotoUploader = () => {
     if (!e.target.files) return;
     addImages(Array.from(e.target.files));
     e.target.value = "";
+    console.log(typeof images);
   };
 
   return (

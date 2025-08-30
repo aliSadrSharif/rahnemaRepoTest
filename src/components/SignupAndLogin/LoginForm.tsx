@@ -141,7 +141,6 @@ function LoginForm() {
           <Button
             type="submit"
             className="w-3/12 text-sm rounded-full bg-[#EA5A69]"
-            disabled={!isValid || status === "pending"}
           >
             {status === "pending" ? "در حال ورود…" : "ورود"}
           </Button>
