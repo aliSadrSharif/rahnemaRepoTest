@@ -7,55 +7,72 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-// import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { CirclePlus } from "lucide-react";
-import ProgressBar from "./ProgressBar";
+import ProgressBar from "./progressBar";
 import PhotoUploader from "./NewPostPhotoUploader";
 import NewPostCaption from "./NewPostCaption";
 import { useState } from "react";
 import type { Stages } from "../../Types/Profile";
 import { useNewPost } from "@/Pages/Profile/api/useNewPost";
 import { useNewPostCaption, useNewPostPhotos } from "@/Stores/NewPostStore";
+import { useGetUserPosts } from "@/Pages/Profile/api/useGetUserPosts";
 
 export default function ModalEditProfile() {
+  const [open, setOpen] = useState(false);
   const [stage, setStage] = useState<Stages>(1);
   const { images, resetImages } = useNewPostPhotos();
-  const { caption } = useNewPostCaption();
-  const { data, isError, isSuccess, mutate: createPost } = useNewPost();
+  const { caption, resetCaption } = useNewPostCaption();
+  const { mutate: createPost } = useNewPost();
 
   const handleNextStage = () => {
-    if (stage === 1) setStage(2);
-    if (stage === 2) {
-      const payload = {
-        postImages: images,
-        caption: caption,
-      };
-      createPost(payload);
+    if (stage === 1) {
+      setStage(2);
+    } else {
+      createPost(
+        { postImages: images, caption },
+        {
+          onSuccess: () => {
+            resetImages();
+            resetCaption();
+            setStage(1);
+            setOpen(false);
+            useGetUserPosts();
+          },
+        }
+      );
     }
   };
 
   const handleRegret = () => {
     resetImages();
-    console.log(images.length);
+    resetCaption();
+    setStage(1);
   };
+
   return (
-    <Dialog>
-      <DialogTrigger className="w-full">
-        <Button className="rounded-full w-full h-full">
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button
+          onClick={() => setOpen(true)}
+          className="rounded-full w-full h-full"
+        >
           <CirclePlus />
           ایجاد پست جدید
         </Button>
       </DialogTrigger>
+
       <DialogContent className="w-full h-full sm:w-6/12 sm:h-8/12 flex flex-col">
         <DialogHeader className="h-5/12 flex justify-center items-center">
-          <DialogTitle className="w-full h-ful ">
+          <DialogTitle className="w-full h-full">
             <ProgressBar stage={stage} />
           </DialogTitle>
         </DialogHeader>
-        <div className="w-full h-full ">
+
+        <div className="w-full h-full">
           {stage === 1 ? <PhotoUploader /> : <NewPostCaption />}
         </div>
+
         <DialogFooter className="flex flex-row justify-between gap-4 h-2/12 sm:border-none border-t-2 border-slate-300 pt-3">
           <DialogClose asChild>
             <Button
@@ -65,6 +82,7 @@ export default function ModalEditProfile() {
               پشیمون شدم
             </Button>
           </DialogClose>
+
           <Button onClick={handleNextStage}>
             {stage === 1 ? "بعدی" : "ایجاد پست"}
           </Button>

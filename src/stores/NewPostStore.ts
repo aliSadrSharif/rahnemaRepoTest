@@ -22,6 +22,7 @@ export const useNewPostPhotos = create<NewPostPhotosState>((set) => ({
 type NewPostCaption = {
   caption: string;
   setCaption: (value: string | ((prev: string) => string)) => void;
+  resetCaption: () => void;
 };
 export const useNewPostCaption = create<NewPostCaption>((set) => ({
   caption: "",
@@ -29,4 +30,5 @@ export const useNewPostCaption = create<NewPostCaption>((set) => ({
     set((state) => ({
       caption: typeof updater === "function" ? updater(state.caption) : updater,
     })),
+  resetCaption: () => set({ caption: "" }),
 }));

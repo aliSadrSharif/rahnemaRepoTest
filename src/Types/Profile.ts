@@ -30,15 +30,15 @@ export interface EditProfileResponse {
   data: {};
 }
 
-export interface Post {
-  postImages: File[];
+export interface GetPost {
+  photoLink: string;
   caption?: string;
 }
 export interface GetPostsResponse {
   status: string;
   message: string;
   data: {
-    posts: Post[];
+    posts: GetPost[];
   };
 }
 export interface IProgressBar {

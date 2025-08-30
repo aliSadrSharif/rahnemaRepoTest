@@ -1,7 +1,7 @@
 import type { EditProfileRequest, EditProfileResponse } from "@/Types/Profile";
 import { useMutation } from "@tanstack/react-query";
 import { API_URL } from "@/Config/Api_url";
-import { useAuthStore } from "@/Stores/authStore";
+import { useAuthStore } from "@/Stores/AuthStore";
 import type { APIResponse } from "@/Types/Login";
 export const useEditProfile = () => {
   const accessToken = useAuthStore((state) => state.accessToken);
@@ -11,7 +11,7 @@ export const useEditProfile = () => {
     Error,
     EditProfileRequest
   >({
-    mutationKey: ["editProfile"],
+    mutationKey: ["editUserInfo"],
     mutationFn: async (data) => {
       const res = await fetch(`${API_URL}/Profile/editProfile`, {
         headers: {
