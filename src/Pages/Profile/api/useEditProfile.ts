@@ -1,10 +1,10 @@
 import type { EditProfileRequest, EditProfileResponse } from "@/Types/Profile";
 import { useMutation } from "@tanstack/react-query";
 import { API_URL } from "@/Config/Api_url";
-import { useAuthStore } from "@/Stores/AuthStore";
 import type { APIResponse } from "@/Types/Login";
+import { queryClient } from "@/App";
 export const useEditProfile = () => {
-  const accessToken = useAuthStore((state) => state.accessToken);
+  const accessToken = localStorage.getItem('accessToken')
 
   return useMutation<
     APIResponse<EditProfileResponse>,
@@ -29,6 +29,9 @@ export const useEditProfile = () => {
 
       const result = await res.json();
       return result;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["getUserInfo"] });
     },
   });
 };

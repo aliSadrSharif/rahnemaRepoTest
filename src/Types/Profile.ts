@@ -1,6 +1,7 @@
 export interface ProfileInfo {
   profilePhoto?: string; // Not sure
   username: string;
+  email?: string;
   firstName?: string;
   lastName?: string;
   userBio?: string;

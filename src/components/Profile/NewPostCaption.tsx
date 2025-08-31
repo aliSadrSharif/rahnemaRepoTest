@@ -1,11 +1,16 @@
-import React, { useState } from "react";
+import React, { useState, type Dispatch, type SetStateAction } from "react";
 import EmojiPicker from "emoji-picker-react";
 import addEmoji from "../../assets/Images/addEmoji.svg";
-import { useNewPostCaption } from "@/Stores/newPostStore";
 
-function NewPostCaption() {
-  const { caption, setCaption } = useNewPostCaption();
+function NewPostCaption({
+  caption,
+  setCaption,
+}: {
+  caption: string;
+  setCaption: React.Dispatch<SetStateAction<string>>;
+}) {
   const [showPicker, setShowPicker] = useState(false);
+  console.log(caption);
   return (
     <div className="w-full h-full flex flex-col gap-4 items-center">
       <span className="w-full h-fit flex justify-center font-normal text-base">

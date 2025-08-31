@@ -9,20 +9,20 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { CirclePlus } from "lucide-react";
-import ProgressBar from "./progressBar";
+import ProgressBar from "./ProgressBar";
 import PhotoUploader from "./NewPostPhotoUploader";
 import NewPostCaption from "./NewPostCaption";
 import { useState } from "react";
 import type { Stages } from "../../Types/Profile";
 import { useNewPost } from "@/Pages/Profile/api/useNewPost";
-import { useNewPostCaption, useNewPostPhotos } from "@/Stores/NewPostStore";
+import { useNewPostCaption } from "@/Stores/NewPostStore";
 import { useGetUserPosts } from "@/Pages/Profile/api/useGetUserPosts";
 
 export default function ModalEditProfile() {
   const [open, setOpen] = useState(false);
   const [stage, setStage] = useState<Stages>(1);
-  const { images, resetImages } = useNewPostPhotos();
-  const { caption, resetCaption } = useNewPostCaption();
+  const [images, setImages] = useState<File[]>([]);
+  const [caption, setCaption] = useState<string>("");
   const { mutate: createPost } = useNewPost();
 
   const handleNextStage = () => {
@@ -33,8 +33,6 @@ export default function ModalEditProfile() {
         { postImages: images, caption },
         {
           onSuccess: () => {
-            resetImages();
-            resetCaption();
             setStage(1);
             setOpen(false);
             useGetUserPosts();
@@ -45,9 +43,9 @@ export default function ModalEditProfile() {
   };
 
   const handleRegret = () => {
-    resetImages();
-    resetCaption();
+    setImages([]);
     setStage(1);
+    setCaption("");
   };
 
   return (
@@ -70,7 +68,11 @@ export default function ModalEditProfile() {
         </DialogHeader>
 
         <div className="w-full h-full">
-          {stage === 1 ? <PhotoUploader /> : <NewPostCaption />}
+          {stage === 1 ? (
+            <PhotoUploader setImages={setImages} images={images} />
+          ) : (
+            <NewPostCaption setCaption={setCaption} caption={caption} />
+          )}
         </div>
 
         <DialogFooter className="flex flex-row justify-between gap-4 h-2/12 sm:border-none border-t-2 border-slate-300 pt-3">

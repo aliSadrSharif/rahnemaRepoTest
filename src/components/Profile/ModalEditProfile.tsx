@@ -21,6 +21,7 @@ import { schema } from "@/Types/ModalEditProfile";
 import type { FormValues } from "@/Types/ModalEditProfile";
 import type { EditProfileRequest } from "@/Types/Profile";
 import { useEditProfile } from "@/Pages/Profile/api/useEditProfile";
+import { useGetUserInfo } from "@/Pages/Profile/api/useGetUserInfo";
 
 export function ModalEditProfile() {
   const [showPwd, setShowPwd] = useState(false);
@@ -31,6 +32,11 @@ export function ModalEditProfile() {
   const [savedOnce, setSavedOnce] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const {
+    data: userInfo,
+    isError: ErrorInfo,
+    isSuccess: SuccessInfo,
+  } = useGetUserInfo();
 
   const {
     register,
@@ -50,6 +56,18 @@ export function ModalEditProfile() {
       bio: "",
     },
   });
+  useEffect(() => {
+    if (userInfo) {
+      reset({
+        firstName: userInfo?.data?.firstName,
+        lastName: userInfo?.data?.lastName,
+        email: userInfo?.data?.email,
+        password: "",
+        confirmPassword: "",
+        bio: userInfo?.data?.userBio,
+      });
+    }
+  }, [userInfo, reset]);
 
   useEffect(() => {
     if (!avatarFile) return;
@@ -92,10 +110,8 @@ export function ModalEditProfile() {
     errors[name]?.message && touchedFields[name];
   return (
     <Dialog>
-      <DialogTrigger className="w-full">
-        <Button className="bg-primary rounded-full w-full sm:w-40 h-10">
-          ویرایش پروفایل
-        </Button>
+      <DialogTrigger className="w-full bg-primary rounded-full text-white sm:w-40 h-10">
+        ویرایش پروفایل
       </DialogTrigger>
       <DialogContent>
         <form

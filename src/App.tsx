@@ -3,9 +3,9 @@ import SignupAndLogin from "./Pages/SignupAndLogin/SignupAndLogin";
 import UserProfile from "./Pages/Profile/UserProfile";
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+export const queryClient = new QueryClient();
 
 function App() {
-  const queryClient = new QueryClient();
   return (
     <QueryClientProvider client={queryClient}>
       <div dir="rtl">

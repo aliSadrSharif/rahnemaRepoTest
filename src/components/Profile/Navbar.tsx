@@ -11,7 +11,7 @@ const elements = [
 
 export default function Navbar() {
   return (
-    <div className="flex flex-col h-fit p-5 gap-4">
+    <div className="flex flex-col h-screen p-5 gap-4 ">
       {elements.map((e) => (
         <NavLink
           key={e.route}

@@ -10,7 +10,6 @@ import type { FormFields } from "@/Types/Login";
 import { schema } from "../../Types/Login";
 import { useNavigate } from "react-router-dom";
 import { useLoginApi } from "@/Pages/SignupAndLogin/api/useLoginRequest";
-import { useAuthStore } from "@/Stores/AuthStore";
 
 function LoginForm() {
   const [showPwd, setShowPwd] = useState(false);
@@ -36,7 +35,7 @@ function LoginForm() {
           console.log("Login success", response);
           if (response.data) {
             const token = response.data?.accessToken;
-            if (token) useAuthStore.getState().setAccessToken(token);
+            if (token) localStorage.setItem("accessToken", token);
             navigate("/profile");
           } else {
             setError("password", {
@@ -73,7 +72,7 @@ function LoginForm() {
               {...register("emailOrUsername")}
               type="text"
               placeholder="نام کاربری یا ایمیل"
-              className="placeholder:text-sm rounded-full pr-1 w-full outline-none"
+              className="placeholder:text-sm rounded-full pr-1 w-full outline-none "
             />
           </div>
           {errors.emailOrUsername && (
@@ -86,7 +85,6 @@ function LoginForm() {
           )}
         </div>
 
-        {/* Password */}
         <div>
           <div
             className={clsx(
@@ -126,7 +124,6 @@ function LoginForm() {
           )}
         </div>
 
-        {/* Remember Me */}
         <div className="flex flex-row-reverse justify-end gap-2 items-center">
           <label className="text-sm font-light">من به خاطر بسپار</label>
           <input
@@ -136,7 +133,6 @@ function LoginForm() {
           />
         </div>
 
-        {/* Submit */}
         <div className="flex justify-end">
           <Button
             type="submit"

@@ -1,15 +1,20 @@
-import React from "react";
+import React, { type SetStateAction } from "react";
 import remove from "../../assets/Images/removeUploadedPhoto.svg";
 import camera from "../../assets/Images/camera.svg";
-import { useNewPostPhotos } from "@/Stores/NewPostStore";
-const PhotoUploader = () => {
-  const { images, addImages, removeImage } = useNewPostPhotos();
-
+const PhotoUploader = ({
+  setImages,
+  images,
+}: {
+  setImages: React.Dispatch<SetStateAction<File[]>>;
+  images: File[];
+}) => {
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
-    addImages(Array.from(e.target.files));
+    setImages(Array.from(e.target.files));
     e.target.value = "";
-    console.log(typeof images);
+  };
+  const handleRemove = (index: number) => {
+    setImages((prev) => [...prev].filter((_, i) => index !== i));
   };
 
   return (
@@ -42,7 +47,7 @@ const PhotoUploader = () => {
             />
             <button
               type="button"
-              onClick={() => removeImage(index)}
+              onClick={() => handleRemove(index)}
               className="absolute top-1 left-1 bg-white/80 rounded-full p-1 hover:bg-white"
             >
               <img src={remove} alt="remove" className="w-6 h-6" />

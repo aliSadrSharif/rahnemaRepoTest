@@ -1,10 +1,9 @@
 import type { GetPostsResponse } from "@/Types/Profile";
 import { useQuery } from "@tanstack/react-query";
-import { useAuthStore } from "@/Stores/AuthStore";
 import { API_URL } from "@/Config/Api_url";
 
 export const useGetUserPosts = () => {
-  const accessToken = useAuthStore((state) => state.accessToken);
+  const accessToken = localStorage.getItem("accessToken");
   return useQuery<GetPostsResponse, Error>({
     queryKey: ["getUserPosts"],
     queryFn: async () => {
