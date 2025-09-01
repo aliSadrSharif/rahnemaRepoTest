@@ -1,9 +1,26 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  Outlet,
+} from "react-router-dom";
+
 import SignupAndLogin from "./Pages/SignupAndLogin/SignupAndLogin";
 import UserProfile from "./Pages/Profile/UserProfile";
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
 export const queryClient = new QueryClient();
+
+const hasToken = () => Boolean(localStorage.getItem("accessToken"));
+
+const PrivateRoutes = () => {
+  return hasToken() ? <Outlet /> : <Navigate to="/" replace />;
+};
+
+const PublicRoutes = () => {
+  return hasToken() ? <Navigate to="/profile" replace /> : <Outlet />;
+};
 
 function App() {
   return (
@@ -11,8 +28,24 @@ function App() {
       <div dir="rtl">
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<SignupAndLogin />} />
-            <Route path="/profile" element={<UserProfile />} />
+            <Route element={<PublicRoutes />}>
+              <Route path="/" element={<SignupAndLogin />} />
+            </Route>
+
+            <Route element={<PrivateRoutes />}>
+              <Route path="/profile" element={<UserProfile />} />
+            </Route>
+
+            <Route
+              path="*"
+              element={
+                hasToken() ? (
+                  <Navigate to="/profile" replace />
+                ) : (
+                  <Navigate to="/" replace />
+                )
+              }
+            />
           </Routes>
         </BrowserRouter>
       </div>
