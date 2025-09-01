@@ -4,15 +4,17 @@ import camera from "../../assets/Images/camera.svg";
 const PhotoUploader = ({
   setImages,
   images,
+  setimagesExist,
 }: {
   setImages: React.Dispatch<SetStateAction<File[]>>;
+  setimagesExist: React.Dispatch<SetStateAction<boolean>>;
   images: File[];
 }) => {
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files) return;
-
     setImages((prev) => [...prev, ...Array.from(files)]);
+    setimagesExist(true);
     e.target.value = "";
   };
 

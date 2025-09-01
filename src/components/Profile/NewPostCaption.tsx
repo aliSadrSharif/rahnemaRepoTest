@@ -1,4 +1,4 @@
-import React, { useState, type Dispatch, type SetStateAction } from "react";
+import React, { useState, type SetStateAction } from "react";
 import EmojiPicker from "emoji-picker-react";
 import addEmoji from "../../assets/Images/addEmoji.svg";
 

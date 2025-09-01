@@ -10,6 +10,8 @@ import {
 import SignupAndLogin from "./Pages/SignupAndLogin/SignupAndLogin";
 import UserProfile from "./Pages/Profile/UserProfile";
 
+import { Toaster, toast } from "sonner";
+
 export const queryClient = new QueryClient();
 
 const hasToken = () => Boolean(localStorage.getItem("accessToken"));
@@ -27,6 +29,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <div dir="rtl">
         <BrowserRouter>
+          <Toaster position="top-right" />
           <Routes>
             <Route element={<PublicRoutes />}>
               <Route path="/" element={<SignupAndLogin />} />

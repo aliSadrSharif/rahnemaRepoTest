@@ -12,26 +12,42 @@ import { CirclePlus } from "lucide-react";
 import ProgressBar from "./ProgressBar";
 import PhotoUploader from "./NewPostPhotoUploader";
 import NewPostCaption from "./NewPostCaption";
-import { useState } from "react";
+import NewPostMention from "./NewPostMention";
+import { useEffect, useState } from "react";
 import type { Stages } from "../../Types/Profile";
 import { useNewPost } from "@/Pages/Profile/api/useNewPost";
 import { useGetUserPosts } from "@/Pages/Profile/api/useGetUserPosts";
+import errorIcon from "../../assets/Images/errorIcon.svg";
+import { toast } from "sonner";
 
 export default function ModalEditProfile() {
   const [open, setOpen] = useState(false);
   const [stage, setStage] = useState<Stages>(1);
   const [images, setImages] = useState<File[]>([]);
   const [caption, setCaption] = useState<string>("");
+  const [mention, setMention] = useState<string>("");
+  const [imagesExist, setimagesExist] = useState<boolean>(true);
   const { mutate: createPost } = useNewPost();
 
   const handleNextStage = () => {
     if (stage === 1) {
-      setStage(2);
+      if (images.length > 0) setStage(2);
+      else {
+        setimagesExist(false);
+      }
+    } else if (stage === 2) {
+      setStage(3);
     } else {
       createPost(
-        { postImages: images, caption },
+        { postImages: images, caption, mention },
         {
           onSuccess: () => {
+            toast.success("پست جدیدت ثبت شد", {
+              style: {
+                backgroundColor: '#4CAF50',
+                color : "white"
+              },
+            });
             setStage(1);
             setOpen(false);
             useGetUserPosts();
@@ -42,6 +58,7 @@ export default function ModalEditProfile() {
   };
 
   const handleRegret = () => {
+    setimagesExist(true);
     setImages([]);
     setStage(1);
     setCaption("");
@@ -66,14 +83,27 @@ export default function ModalEditProfile() {
           </DialogTitle>
         </DialogHeader>
 
-        <div className="w-full h-full">
+        <div className="w-full h-full px-10 flex flex-col gap-10">
           {stage === 1 ? (
-            <PhotoUploader setImages={setImages} images={images} />
-          ) : (
+            <PhotoUploader
+              setImages={setImages}
+              images={images}
+              setimagesExist={setimagesExist}
+            />
+          ) : stage === 2 ? (
             <NewPostCaption setCaption={setCaption} caption={caption} />
+          ) : (
+            <NewPostMention setMention={setMention} mention={mention} />
           )}
         </div>
-
+        {stage === 1 && !imagesExist && (
+          <div className="flex gap-2 justify-end">
+            <span className="text-red-500 text-sm flex justify-end">
+              پست نمیتواند بدون عکس باشد
+            </span>
+            <img src={errorIcon} className="w-4 h-4" />
+          </div>
+        )}
         <DialogFooter className="flex flex-row justify-between gap-4 h-2/12 sm:border-none border-t-2 border-slate-300 pt-3">
           <DialogClose asChild>
             <Button
@@ -85,7 +115,7 @@ export default function ModalEditProfile() {
           </DialogClose>
 
           <Button onClick={handleNextStage}>
-            {stage === 1 ? "بعدی" : "ایجاد پست"}
+            {stage === 3 ? "ایجاد پست" : "بعدی"}
           </Button>
         </DialogFooter>
       </DialogContent>

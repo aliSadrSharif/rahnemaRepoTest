@@ -22,6 +22,7 @@ import type { FormValues } from "@/Types/ModalEditProfile";
 import type { EditProfileRequest } from "@/Types/Profile";
 import { useEditProfile } from "@/Pages/Profile/api/useEditProfile";
 import { useGetUserInfo } from "@/Pages/Profile/api/useGetUserInfo";
+import { toast } from "sonner";
 
 export function ModalEditProfile() {
   const [showPwd, setShowPwd] = useState(false);
@@ -79,10 +80,22 @@ export function ModalEditProfile() {
   const { data, isError, isSuccess, mutate } = useEditProfile();
 
   if (isSuccess) {
-    console.log("پروفایل شما با موفقیت ویرایش شد");
+    toast.success("ویرایش پروفایل موفقیت آمیز بود", {
+      style: {
+        backgroundColor: "#4CAF50", // Green
+        color: "white",
+        border: 0,
+      },
+    });
   }
   if (isError) {
-    console.log(" ویرایش پروفایل موفقیت آمیز نبود");
+    toast.error(" ویرایش پروفایل موفقیت آمیز نبود", {
+      style: {
+        backgroundColor: "#F44336",
+        color: "white",
+      },
+    });
+    console.log();
   }
 
   const onSubmit = (data: FormValues) => {
@@ -105,7 +118,6 @@ export function ModalEditProfile() {
     };
     mutate(payload);
   };
-
   const err = (name: keyof FormValues) =>
     errors[name]?.message && touchedFields[name];
   return (

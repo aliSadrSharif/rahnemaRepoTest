@@ -12,6 +12,7 @@ import { schema } from "@/Types/Signup";
 import type { FormFields } from "@/Types/Signup";
 import { useSignupRequest } from "../../Pages/SignupAndLogin/api/useSignupRequest";
 import { useLoginSignupStore } from "@/Stores/LoginAndSignupStore";
+import { toast } from "sonner";
 
 export default function SignupForm() {
   const [showPwd, setShowPwd] = useState(false);
@@ -41,7 +42,13 @@ export default function SignupForm() {
       { username: data.username, email: data.email, password: data.password },
       {
         onSuccess: (response) => {
-          console.log("Registration success", response);
+          toast.success("اکانت شما با موفقیت ساخته شد", {
+            style: {
+              backgroundColor: "#4CAF50", // Green
+              color: "white",
+              border: 0,
+            },
+          });
           setPageState("login");
         },
         onError: (error) => {
