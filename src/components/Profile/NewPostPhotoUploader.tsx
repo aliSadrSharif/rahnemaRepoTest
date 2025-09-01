@@ -9,10 +9,13 @@ const PhotoUploader = ({
   images: File[];
 }) => {
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!e.target.files) return;
-    setImages(Array.from(e.target.files));
+    const files = e.target.files;
+    if (!files) return;
+
+    setImages((prev) => [...prev, ...Array.from(files)]);
     e.target.value = "";
   };
+
   const handleRemove = (index: number) => {
     setImages((prev) => [...prev].filter((_, i) => index !== i));
   };
@@ -48,7 +51,7 @@ const PhotoUploader = ({
             <button
               type="button"
               onClick={() => handleRemove(index)}
-              className="absolute top-1 left-1 bg-white/80 rounded-full p-1 hover:bg-white"
+              className="absolute top-1 left-1 bg-white/80 rounded-full"
             >
               <img src={remove} alt="remove" className="w-6 h-6" />
             </button>

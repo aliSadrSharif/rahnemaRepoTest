@@ -5,7 +5,6 @@ import UserPosts from "@/components/Profile/UserPosts";
 import profilePhoto from "../../assets/Images/profileAvatar.svg";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useGetUserInfo } from "./api/useGetUserInfo";
-import { useGetUserPosts } from "./api/useGetUserPosts";
 import { Menu } from "lucide-react";
 import ModalNewPost from "@/components/Profile/ModalNewPost";
 

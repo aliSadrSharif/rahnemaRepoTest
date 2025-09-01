@@ -36,11 +36,7 @@ export interface GetPost {
   caption?: string;
 }
 export interface GetPostsResponse {
-  status: string;
-  message: string;
-  data: {
-    posts: GetPost[];
-  };
+  posts: GetPost[];
 }
 export interface IProgressBar {
   stage: Stages;

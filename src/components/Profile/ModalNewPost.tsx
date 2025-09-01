@@ -15,7 +15,6 @@ import NewPostCaption from "./NewPostCaption";
 import { useState } from "react";
 import type { Stages } from "../../Types/Profile";
 import { useNewPost } from "@/Pages/Profile/api/useNewPost";
-import { useNewPostCaption } from "@/Stores/NewPostStore";
 import { useGetUserPosts } from "@/Pages/Profile/api/useGetUserPosts";
 
 export default function ModalEditProfile() {

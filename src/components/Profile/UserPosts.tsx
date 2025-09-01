@@ -13,7 +13,7 @@ function UserPosts() {
   if (ErrorPosts) {
     console.log("Fetching Posts failed");
   }
-  
+
   return (
     <div className="w-full flex flex-row flex-wrap h-screen rounded-3xl  ">
       {userPosts?.data?.posts.map((post, index) => (

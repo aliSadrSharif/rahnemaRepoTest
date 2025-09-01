@@ -1,24 +1,16 @@
-import type { ProfileInfo } from "@/Types/Profile";
 import { useQuery } from "@tanstack/react-query";
+import type { ProfileInfo } from "@/Types/Profile";
 import type { APIResponse } from "@/Types/Login";
-import { API_URL } from "@/Config/Api_url";
+import { myAxios } from "../../../Lib/myAxios";
+
 export const useGetUserInfo = () => {
-  const accessToken = localStorage.getItem("accessToken");
   return useQuery<APIResponse<ProfileInfo>>({
     queryKey: ["getUserInfo"],
     queryFn: async () => {
-      const res = await fetch(`${API_URL}/profile/getInfo`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-      if (!res.ok) {
-        throw new Error("Getting Profile Info Failed");
-      }
-      const profileInfo: APIResponse<ProfileInfo> = await res.json();
-      return profileInfo;
+      const res = await myAxios.get<APIResponse<ProfileInfo>>(
+        "/profile/getInfo"
+      );
+      return res.data;
     },
   });
 };
