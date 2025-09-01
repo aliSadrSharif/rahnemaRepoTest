@@ -10,6 +10,7 @@ import type { FormFields } from "@/Types/Login";
 import { schema } from "../../Types/Login";
 import { useNavigate } from "react-router-dom";
 import { useLoginApi } from "@/Pages/SignupAndLogin/api/useLoginRequest";
+import { toast } from "sonner";
 
 function LoginForm() {
   const [showPwd, setShowPwd] = useState(false);
@@ -32,10 +33,18 @@ function LoginForm() {
       { emailOrUsername: data.emailOrUsername, password: data.password },
       {
         onSuccess: (response) => {
-          console.log("Login success", response);
           if (response.data) {
             const token = response.data?.accessToken;
+            console.log(token);
             if (token) localStorage.setItem("accessToken", token);
+
+            toast.success("با موفقیت وارد شدید", {
+              style: {
+                backgroundColor: "#4CAF50", // Green
+                color: "white",
+                border: 0,
+              },
+            });
             navigate("/profile");
           } else {
             setError("password", {
@@ -43,9 +52,6 @@ function LoginForm() {
               message: "نام کاربری یا رمز عبور اشتباه است ",
             });
           }
-        },
-        onError: (error) => {
-          console.log("error :", error);
         },
       }
     );

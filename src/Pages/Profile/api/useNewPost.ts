@@ -7,7 +7,7 @@ import { myAxios } from "@/Lib/myAxios";
 export const useNewPost = () => {
   return useMutation<APIResponse<NewPostResponse>, Error, NewPostRequest>({
     mutationKey: ["createNewPost"],
-    mutationFn: async ({ postImages, caption }) => {
+    mutationFn: async ({ postImages, caption, mention }) => {
       const formData = new FormData();
 
       postImages.forEach((file) => {
@@ -16,6 +16,9 @@ export const useNewPost = () => {
 
       if (caption) {
         formData.append("caption", caption);
+      }
+      if (mention) {
+        formData.append("mention", mention);
       }
 
       const res = await myAxios.post<APIResponse<NewPostResponse>>(

@@ -1,6 +1,7 @@
 import axios from "axios";
 import { API_URL } from "@/Config/Api_url";
-
+// import { useNavigate } from "react-router-dom";
+// const navigate = useNavigate();
 export const myAxios = axios.create({
   baseURL: API_URL,
   withCredentials: true,
@@ -19,14 +20,14 @@ myAxios.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-myAxios.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response?.status === 401) {
-      console.warn("Unauthorized, redirecting to login...");
-      //   navigate('/login');
-    }
-    const message = error.response?.data?.message || "Unexpected error";
-    return Promise.reject(new Error(message));
-  }
-);
+// myAxios.interceptors.response.use(
+//   (response) => response,
+//   (error) => {
+//     if (error.response?.status === 401) {
+//       console.warn("Unauthorized, redirecting to login...");
+//       // navigate("/");
+//     }
+//     const message = error.response?.data?.message || "Unexpected error";
+//     return Promise.reject(new Error(message));
+//   }
+// );
