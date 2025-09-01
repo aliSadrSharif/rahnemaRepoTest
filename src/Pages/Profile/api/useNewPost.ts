@@ -1,14 +1,10 @@
-import { API_URL } from "@/Config/Api_url";
-import { useAuthStore } from "@/Stores/AuthStore";
-import { useNewPostCaption, useNewPostPhotos } from "@/Stores/NewPostStore";
 import type { APIResponse } from "@/Types/Login";
 import type { NewPostRequest, NewPostResponse } from "@/Types/Post";
 import { useMutation } from "@tanstack/react-query";
+import { queryClient } from "../../../App";
+import { myAxios } from "@/Lib/myAxios";
 
 export const useNewPost = () => {
-  const accessToken = useAuthStore((state) => state.accessToken);
-  const { resetImages } = useNewPostPhotos();
-  const { resetCaption } = useNewPostCaption();
   return useMutation<APIResponse<NewPostResponse>, Error, NewPostRequest>({
     mutationKey: ["createNewPost"],
     mutationFn: async ({ postImages, caption }) => {
@@ -22,19 +18,19 @@ export const useNewPost = () => {
         formData.append("caption", caption);
       }
 
-      const res = await fetch(`${API_URL}/createPost`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-        body: formData,
-        credentials: "include",
-      });
-
-      if (!res.ok) {
-        throw new Error("Posting New Post failed");
-      }
-      return res.json();
+      const res = await myAxios.post<APIResponse<NewPostResponse>>(
+        "/createPost",
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
+      );
+      return res.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["getUserPosts"] });
     },
   });
 };

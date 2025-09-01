@@ -1,6 +1,7 @@
 export interface ProfileInfo {
   profilePhoto?: string; // Not sure
   username: string;
+  email?: string;
   firstName?: string;
   lastName?: string;
   userBio?: string;
@@ -35,11 +36,7 @@ export interface GetPost {
   caption?: string;
 }
 export interface GetPostsResponse {
-  status: string;
-  message: string;
-  data: {
-    posts: GetPost[];
-  };
+  posts: GetPost[];
 }
 export interface IProgressBar {
   stage: Stages;

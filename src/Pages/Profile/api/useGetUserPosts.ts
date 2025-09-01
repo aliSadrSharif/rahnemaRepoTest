@@ -1,21 +1,16 @@
 import type { GetPostsResponse } from "@/Types/Profile";
 import { useQuery } from "@tanstack/react-query";
-import { useAuthStore } from "@/Stores/AuthStore";
-import { API_URL } from "@/Config/Api_url";
+import { myAxios } from "../../../Lib/myAxios";
+import type { APIResponse } from "@/Types/Login";
 
 export const useGetUserPosts = () => {
-  const accessToken = useAuthStore((state) => state.accessToken);
-  return useQuery<GetPostsResponse, Error>({
+  return useQuery<APIResponse<GetPostsResponse>, Error>({
     queryKey: ["getUserPosts"],
     queryFn: async () => {
-      const response = await fetch(`${API_URL}/getposts`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-      return await response.json();
+      const res = await myAxios.post<APIResponse<GetPostsResponse>>(
+        `/getposts`
+      );
+      return res.data;
     },
   });
 };
