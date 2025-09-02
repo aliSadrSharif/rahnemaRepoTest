@@ -5,6 +5,10 @@ export interface ProfileInfo {
   firstName?: string;
   lastName?: string;
   userBio?: string;
+  followerCount?: string;
+  followeingCount?: string;
+  postCount?: string;
+  isOwner: boolean;
 }
 
 export interface GetProfileInfoResponse {

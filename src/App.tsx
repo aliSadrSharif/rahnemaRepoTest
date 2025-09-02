@@ -11,6 +11,7 @@ import SignupAndLogin from "./Pages/SignupAndLogin/SignupAndLogin";
 import UserProfile from "./Pages/Profile/UserProfile";
 
 import { Toaster, toast } from "sonner";
+import OthersProfile from "./Pages/OthersProfile/OthersProfile";
 
 export const queryClient = new QueryClient();
 
@@ -33,10 +34,12 @@ function App() {
           <Routes>
             <Route element={<PublicRoutes />}>
               <Route path="/" element={<SignupAndLogin />} />
+              <Route path="/dashboard" element={<UserProfile />} />
+              <Route path="/profile/:usernameId" element={<OthersProfile />} />
             </Route>
 
             <Route element={<PrivateRoutes />}>
-              <Route path="/profile" element={<UserProfile />} />
+              <Route path="/dashboard" element={<UserProfile />} />
             </Route>
 
             <Route
