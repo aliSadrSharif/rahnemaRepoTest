@@ -65,7 +65,7 @@ export default function ModalEditProfile() {
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={setOpen} >
       <DialogTrigger asChild>
         <Button
           onClick={() => setOpen(true)}

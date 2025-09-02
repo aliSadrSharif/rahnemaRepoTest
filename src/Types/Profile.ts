@@ -16,7 +16,7 @@ export interface GetProfileInfoResponse {
 }
 
 export interface EditProfileRequest {
-  profilePhoto?: string;
+  profilePhotoUrl?: File;
   firstName?: string;
   lastName?: string;
   email?: string;
@@ -42,3 +42,13 @@ export interface IProgressBar {
   stage: Stages;
 }
 export type Stages = 1 | 2 | 3;
+
+export type FollowerOrFollowing = "followers" | "followings";
+export interface Users {
+  Users: UserSomeFields[];
+}
+export interface UserSomeFields {
+  profilePhoto?: string;
+  username: string;
+  followersCount: number;
+}

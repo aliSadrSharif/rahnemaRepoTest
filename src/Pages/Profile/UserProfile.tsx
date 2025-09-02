@@ -15,13 +15,6 @@ function UserProfile() {
     isSuccess: SuccessInfo,
   } = useGetUserInfo();
 
-  if (SuccessInfo) {
-    console.log("Fetching Profile Info Successful", userInfo);
-  }
-  if (ErrorInfo) {
-    console.log("Fetching profile Info failed");
-  }
-
   const profile = userInfo?.data ?? {
     profilePhoto: profilePhoto,
     username: "mahmz",

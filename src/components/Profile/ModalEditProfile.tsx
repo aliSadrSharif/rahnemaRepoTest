@@ -28,7 +28,7 @@ export function ModalEditProfile() {
   const [showPwd, setShowPwd] = useState(false);
   const [showPwd2, setShowPwd2] = useState(false);
 
-  const [avatarFile, setAvatarFile] = useState<File | null>(null);
+  const [profilePhoto, setProfilePhoto] = useState<File | null>(null);
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   const [savedOnce, setSavedOnce] = useState(false);
 
@@ -71,23 +71,14 @@ export function ModalEditProfile() {
   }, [userInfo, reset]);
 
   useEffect(() => {
-    if (!avatarFile) return;
-    const url = URL.createObjectURL(avatarFile);
+    if (!profilePhoto) return;
+    const url = URL.createObjectURL(profilePhoto);
     setAvatarPreview(url);
     return () => URL.revokeObjectURL(url);
-  }, [avatarFile]);
+  }, [profilePhoto]);
 
   const { data, isError, isSuccess, mutate } = useEditProfile();
 
-  if (isSuccess) {
-    toast.success("ویرایش پروفایل موفقیت آمیز بود", {
-      style: {
-        backgroundColor: "#4CAF50", // Green
-        color: "white",
-        border: 0,
-      },
-    });
-  }
   if (isError) {
     toast.error(" ویرایش پروفایل موفقیت آمیز نبود", {
       style: {
@@ -95,28 +86,20 @@ export function ModalEditProfile() {
         color: "white",
       },
     });
-    console.log();
   }
 
   const onSubmit = (data: FormValues) => {
-    const cleaned: Record<string, unknown> = {};
-    Object.entries(data).forEach(([k, v]) => {
-      if (v !== undefined && v !== "") cleaned[k] = v;
-    });
-    if (avatarFile)
-      cleaned.avatarFile = { name: avatarFile.name, size: avatarFile.size };
-    console.log("EditProfile payload:", cleaned);
+    // const cleaned: Record<string, unknown> = {};
+    // Object.entries(data).forEach(([k, v]) => {
+    //   if (v !== undefined && v !== "") cleaned[k] = v;
+    // });
+    // if (profilePhoto)
+    //   cleaned.profilePhoto = { name: profilePhoto.name, size: profilePhoto.size };
 
     setSavedOnce(true);
-    const payload: EditProfileRequest = {
-      profilePhoto: data.profilePhoto,
-      firstName: data.firstName,
-      lastName: data.lastName,
-      email: data.email,
-      password: data.password,
-      userBio: data.bio,
-    };
-    mutate(payload);
+    console.log("sending ", data);
+    profilePhoto ? (data.profilePhoto = profilePhoto) : undefined;
+    mutate(data);
   };
   const err = (name: keyof FormValues) =>
     errors[name]?.message && touchedFields[name];
@@ -177,7 +160,7 @@ export function ModalEditProfile() {
               className="hidden"
               onChange={(e) => {
                 const f = e.target.files?.[0];
-                if (f) setAvatarFile(f);
+                if (f) setProfilePhoto(f);
               }}
             />
           </div>
@@ -340,7 +323,7 @@ export function ModalEditProfile() {
                   className="rounded-full px-6"
                   onClick={() => {
                     reset();
-                    setAvatarFile(null);
+                    setProfilePhoto(null);
                     setAvatarPreview(null);
                     setSavedOnce(false);
                   }}

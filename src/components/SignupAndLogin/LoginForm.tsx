@@ -35,7 +35,6 @@ function LoginForm() {
         onSuccess: (response) => {
           if (response.data) {
             const token = response.data?.accessToken;
-            console.log(token);
             if (token) localStorage.setItem("accessToken", token);
 
             toast.success("با موفقیت وارد شدید", {

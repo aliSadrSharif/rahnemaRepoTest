@@ -20,14 +20,14 @@ myAxios.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// myAxios.interceptors.response.use(
-//   (response) => response,
-//   (error) => {
-//     if (error.response?.status === 401) {
-//       console.warn("Unauthorized, redirecting to login...");
-//       // navigate("/");
-//     }
-//     const message = error.response?.data?.message || "Unexpected error";
-//     return Promise.reject(new Error(message));
-//   }
-// );
+myAxios.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      console.warn("Unauthorized, redirecting to login...");
+      // get new accessToken
+    }
+    const message = error.response?.data?.message || "Unexpected error";
+    return Promise.reject(new Error(message));
+  }
+);

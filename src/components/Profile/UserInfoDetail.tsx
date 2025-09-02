@@ -1,4 +1,3 @@
-import ProfilePhoto from "@/assets/Images/profileAvatar.svg";
 import type { ProfileInfo } from "@/Types/Profile";
 
 function UserInfoDetail({
@@ -14,7 +13,8 @@ function UserInfoDetail({
       <div className="flex flex-col w-11/12 gap-3 ">
         <div className="flex  items-center gap-1 pt-3 sm:p-0">
           <div className=" font-bold text-xl flex gap-1">
-            <span>{firstName}</span> <span>{lastName}</span>
+            <span>{lastName}</span>
+            <span>{firstName}</span>
           </div>
           <div className="py-2 mr-2 font-[Montserrat] text-sm font-normal">
             {username}@

@@ -7,13 +7,6 @@ function UserPosts() {
     isSuccess: SuccessPosts,
   } = useGetUserPosts();
 
-  if (SuccessPosts) {
-    console.log("Fetching Posts was Successful", userPosts);
-  }
-  if (ErrorPosts) {
-    console.log("Fetching Posts failed");
-  }
-
   return (
     <div className="w-full flex flex-row flex-wrap h-screen rounded-3xl  ">
       {userPosts?.data?.posts.map((post, index) => (
