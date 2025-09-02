@@ -15,7 +15,7 @@ function UserPosts() {
   }
 
   return (
-    <div className="w-full flex flex-row flex-wrap h-screen rounded-3xl  ">
+    <div className="w-full flex flex-row flex-wrap h-full rounded-3xl overflow-y-auto">
       {userPosts?.data?.posts.map((post, index) => (
         <div
           key={index}

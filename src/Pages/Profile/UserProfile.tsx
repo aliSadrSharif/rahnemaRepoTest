@@ -1,12 +1,8 @@
-import ProfileSidebar from "@/components/Profile/ProfileSidebar";
-import RahLogo from "@/assets/Images/rahLogo.svg";
 import UserInfo from "@/components/Profile/UserInfo";
 import UserPosts from "@/components/Profile/UserPosts";
 import profilePhoto from "../../assets/Images/profileAvatar.svg";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useGetUserInfo } from "./api/useGetUserInfo";
-import { Menu } from "lucide-react";
-import ModalNewPost from "@/components/Profile/ModalNewPost";
+import ProfileLayout from "@/Layout/Profile/ProfileLayout";
 
 function UserProfile() {
   const {
@@ -24,42 +20,31 @@ function UserProfile() {
 
   const profile = userInfo?.data ?? {
     profilePhoto: profilePhoto,
-    username: "mahmz",
-    firstName: "مهشید",
-    lastName: "منزه",
-    userBio: " Lover, not a fighter, spreading ✌️all over the 🌎",
+    username: "userId",
+    firstName: "ali",
+    lastName: "sadr",
+    userBio: " Hello i'm using CollegeGram",
+    followerCount: "0",
+    followeingCount: "0",
+    postCount: "0",
   };
 
   return (
-    <Card className="h-full">
-      <CardHeader className="h-1/12 max-w-screen flex justify-between items-center border-b-2 border-[#A5A5A5] sm:border-none pb-4">
-        <div className="basis-xs w-full h-full hidden sm:flex">
-          <ModalNewPost />
-        </div>
-        <img src={RahLogo} className="w-20 h-auto rounded-3xl" />
-
-        <Menu className="sm:hidden" />
-      </CardHeader>
-      <CardContent className="flex sm:flex-row flex-col justify-between h-full gap-4">
-        <div className=" basis-xs min-w-[20%] border h-full bg-[#FFFFFF] border-[#A5A5A5] rounded-3xl hidden sm:flex sm:flex-col">
-          <div className="h-full">
-            <ProfileSidebar />
-          </div>
-        </div>
-        <div className="w-9/12 flex flex-col items mx-auto">
-          <h1 className="mb-10 font-bold text-xl">صفحه من</h1>
-          <UserInfo
-            profilePhoto={profile.profilePhoto}
-            username={profile.username}
-            firstName={profile.firstName}
-            lastName={profile.lastName}
-            userBio={profile.userBio}
-          />
-          <div className="border-b border-[#A5A5A5] my-7"></div>
-          <UserPosts />
-        </div>
-      </CardContent>
-    </Card>
+    <ProfileLayout>
+      <UserInfo
+        profilePhoto={profile.profilePhoto}
+        username={profile.username}
+        firstName={profile.firstName}
+        lastName={profile.lastName}
+        userBio={profile.userBio}
+        followerCount={profile.followerCount}
+        followeingCount={profile.followeingCount}
+        postCount={profile.postCount}
+        isOwner={true}
+      />
+      <div className="border-b border-[#A5A5A5] my-7"></div>
+      <UserPosts />
+    </ProfileLayout>
   );
 }
 

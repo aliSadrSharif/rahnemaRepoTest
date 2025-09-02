@@ -1,17 +1,10 @@
+import { elements } from "@/consts/navbarConsts";
 import clsx from "clsx";
-import { Bell, MessageCircleMore, Pin, Save, Tag } from "lucide-react";
 import { NavLink } from "react-router-dom";
-const elements = [
-  { name: "صفحه من", route: "/profile", icon: <Pin /> },
-  { name: "ذخیره‌ها", route: "/highlight", icon: <Save /> },
-  { name: "پیام‌ها", route: "/messages", icon: <MessageCircleMore /> },
-  { name: "اعلانات", route: "/notifications", icon: <Bell /> },
-  { name: "تگ‌شده‌ها", route: "/tags", icon: <Tag /> },
-];
 
 export default function Navbar() {
   return (
-    <div className="flex flex-col h-screen p-5 gap-4 ">
+    <div className="flex flex-col h-full p-5 gap-4 ">
       {elements.map((e) => (
         <NavLink
           key={e.route}
