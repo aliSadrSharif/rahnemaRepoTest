@@ -2,7 +2,18 @@ import { z } from "zod";
 
 export const schema = z
   .object({
-    profilePhoto: z.string().optional(),
+    profilePhoto: z
+      .instanceof(File)
+      .optional()
+      .refine(
+        (file) => {
+          if (!file) return true; // allow optional
+          return file.type.startsWith("image/");
+        },
+        {
+          message: "فقط فایل‌های تصویری مجاز هستند",
+        }
+      ),
     firstName: z.string().trim().optional(),
     lastName: z.string().trim().optional(),
     email: z.string().trim().email("ایمیل معتبر نیست").optional(),

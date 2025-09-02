@@ -1,7 +1,8 @@
-import type { ProfileInfo } from "@/Types/Profile";
 import { ModalEditProfile } from "./ModalEditProfile";
 import { useState } from "react";
 import { Button } from "../ui/button";
+import type { ProfileInfo, UserSomeFields } from "@/Types/Profile";
+import ModalFollowersAndFollowings from "./ModalFollowersAndFollowings";
 function UserInfo({
   profilePhoto,
   username,
@@ -66,6 +67,33 @@ function UserInfo({
             <ModalEditProfile />
           </div>
         )}
+
+        {/*   
+
+  return (
+    <div className="flex items-center gap-4 sm:flex-row sm:justify-between flex-col">
+      <UserInfoDetail
+        profilePhoto={profilePhoto}
+        username={username}
+        firstName={firstName}
+        lastName={lastName}
+        userBio={userBio}
+      />
+      <div className="flex gap-3 ">
+        <ModalFollowersAndFollowings
+          followersOrFollowing={"followers"}
+          
+          username={username}
+        />
+        <ModalFollowersAndFollowings
+          followersOrFollowing={"followings"}
+          
+          username={username}
+        />
+      </div>
+      <div className="max-sm:w-full">
+        <ModalEditProfile />
+>>>>>>> f143406 (Followers and Followings modal Added) */}
       </div>
     </div>
   );
