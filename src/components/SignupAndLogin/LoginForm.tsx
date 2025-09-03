@@ -45,7 +45,7 @@ function LoginForm() {
                 border: 0,
               },
             });
-            navigate("/profile");
+            navigate("/dashboard");
           } else {
             setError("password", {
               type: "manual",

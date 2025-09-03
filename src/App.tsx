@@ -47,7 +47,7 @@ function App() {
               path="*"
               element={
                 hasToken() ? (
-                  <Navigate to="/profile" replace />
+                  <Navigate to="/dashboard" replace />
                 ) : (
                   <Navigate to="/" replace />
                 )
