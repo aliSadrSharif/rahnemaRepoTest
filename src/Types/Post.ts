@@ -14,10 +14,10 @@ export interface GetPostResponse {
   postPhotos: string[];
   ownerProfilePhoto?: string;
   ownerUsername: string;
-  created_at: Date;
+  createdAt: Date;
   caption?: string;
-  mentionedUsers?: string;
+  mentionedUsers?: string[];
   likeCount: number;
-  bookmarkedCount: Number;
+  bookmarkedCount: number;
   isOwner: boolean;
 }
