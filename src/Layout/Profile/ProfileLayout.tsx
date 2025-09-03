@@ -1,4 +1,4 @@
-import ModalNewPost from "@/components/Profile/ModalNewPost";
+import ModalNewPost from "@/components/Posts/ModalNewPost";
 import ProfileSidebar from "@/components/Profile/ProfileSidebar";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import RahLogo from "@/assets/Images/rahLogo.svg";
