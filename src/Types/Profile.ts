@@ -36,8 +36,8 @@ export interface EditProfileResponse {
 }
 
 export interface GetPost {
-  photoLink: string;
-  caption?: string;
+  firstImage: string;
+  postId: string;
 }
 export interface GetPostsResponse {
   posts: GetPost[];
