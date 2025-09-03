@@ -9,14 +9,14 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { CirclePlus } from "lucide-react";
-import ProgressBar from "./progressBar";
+import ProgressBar from "./ProgressBar";
 import PhotoUploader from "./NewPostPhotoUploader";
 import NewPostCaption from "./NewPostCaption";
 import NewPostMention from "./NewPostMention";
 import { useEffect, useState } from "react";
 import type { Stages } from "../../Types/Profile";
-import { useNewPost } from "@/Pages/Profile/api/useNewPost";
-import { useGetUserPosts } from "@/Pages/Profile/api/useGetUserPosts";
+import { useNewPost } from "../../Pages/Profile/api/useNewPost";
+import { useGetUserPosts } from "../../Pages/Profile/api/useGetUserPosts";
 import errorIcon from "../../assets/Images/errorIcon.svg";
 import { toast } from "sonner";
 
@@ -44,8 +44,8 @@ export default function ModalEditProfile() {
           onSuccess: () => {
             toast.success("پست جدیدت ثبت شد", {
               style: {
-                backgroundColor: '#4CAF50',
-                color : "white"
+                backgroundColor: "#4CAF50",
+                color: "white",
               },
             });
             setStage(1);
@@ -65,7 +65,7 @@ export default function ModalEditProfile() {
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen} >
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button
           onClick={() => setOpen(true)}

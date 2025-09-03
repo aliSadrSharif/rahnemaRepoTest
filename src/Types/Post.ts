@@ -20,4 +20,6 @@ export interface GetPostResponse {
   likeCount: number;
   bookmarkedCount: number;
   isOwner: boolean;
+  isLiked: boolean;
+  isBookmarked: boolean;
 }

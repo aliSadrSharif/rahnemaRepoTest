@@ -14,8 +14,8 @@ import {
 import type { FollowerOrFollowing, UserSomeFields } from "@/Types/Profile";
 import profileExample from "../../Assets/Images/profileExample.svg";
 import threeDots from "../../Assets/Images/threeDots.svg";
-import { useGetFollowings } from "@/Pages/Profile/api/useGetFollowings";
-import { useGetFollowers } from "@/Pages/Profile/api/useGetFollowers";
+import { useGetFollowings } from "../../Pages/Profile/api/useGetFollowings";
+import { useGetFollowers } from "../../Pages/Profile/api/useGetFollowers";
 const ModalFollowersAndFollowings = ({
   followersOrFollowing,
   username,
