@@ -34,12 +34,13 @@ function App() {
           <Routes>
             <Route element={<PublicRoutes />}>
               <Route path="/" element={<SignupAndLogin />} />
-              <Route path="/dashboard" element={<UserProfile />} />
-              <Route path="/profile/:usernameId" element={<OthersProfile />} />
+              {/* <Route path="/dashboard" element={<UserProfile />} />
+              <Route path="/profile/:usernameId" element={<OthersProfile />} /> */}
             </Route>
 
             <Route element={<PrivateRoutes />}>
               <Route path="/dashboard" element={<UserProfile />} />
+              <Route path="/profile/:usernameId" element={<OthersProfile />} />
             </Route>
 
             <Route
