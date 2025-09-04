@@ -10,11 +10,12 @@ function UserInfo({
   lastName,
   userBio,
   followerCount,
-  followeingCount,
+  followingCount,
   postCount,
   isOwner,
 }: ProfileInfo) {
   const [isfollow, setIsFollow] = useState<Boolean>(false);
+
   return (
     <div>
       {isOwner && <h1 className="mb-10 font-bold text-xl">صفحه من</h1>}
@@ -38,8 +39,8 @@ function UserInfo({
                     onClick={() => setIsFollow((isfollow) => !isfollow)}
                     className={
                       isfollow
-                        ? "bg-white hover:bg-rose-100 border border-primary text-primary"
-                        : ""
+                        ? "bg-white hidden sm:flex hover:bg-rose-100 border border-primary text-primary"
+                        : "hidden sm:flex"
                     }
                   >
                     {isfollow ? "دنبال نکردن" : "دنبال کردن"}
@@ -49,17 +50,36 @@ function UserInfo({
             </div>
             <div className=" w-full">
               <span className="text-amber-500">
-                {" "}
-                {followerCount} دنبال کننده{" "}
+                <ModalFollowersAndFollowings
+                  followersOrFollowing={"followers"}
+                  username={username}
+                />{" "}
+                {followerCount}{" "}
               </span>
               |
               <span className="text-amber-500">
                 {" "}
-                {followeingCount} دنبال شونده{" "}
+                <ModalFollowersAndFollowings
+                  followersOrFollowing={"followings"}
+                  username={username}
+                />{" "}
+                {followingCount}{" "}
               </span>
               | {postCount} پست
             </div>
             <div className="font-normal text-sm text-[#A5A5A5]">{userBio}</div>
+            {!isOwner && (
+              <Button
+                onClick={() => setIsFollow((isfollow) => !isfollow)}
+                className={
+                  isfollow
+                    ? "bg-white flex sm:hidden hover:bg-rose-100 border border-primary text-primary"
+                    : "flex sm:hidden"
+                }
+              >
+                {isfollow ? "دنبال نکردن" : "دنبال کردن"}
+              </Button>
+            )}
           </div>
         </div>
         {isOwner && (
@@ -67,33 +87,6 @@ function UserInfo({
             <ModalEditProfile />
           </div>
         )}
-
-        {/*   
-
-  return (
-    <div className="flex items-center gap-4 sm:flex-row sm:justify-between flex-col">
-      <UserInfoDetail
-        profilePhoto={profilePhoto}
-        username={username}
-        firstName={firstName}
-        lastName={lastName}
-        userBio={userBio}
-      />
-      <div className="flex gap-3 ">
-        <ModalFollowersAndFollowings
-          followersOrFollowing={"followers"}
-          
-          username={username}
-        />
-        <ModalFollowersAndFollowings
-          followersOrFollowing={"followings"}
-          
-          username={username}
-        />
-      </div>
-      <div className="max-sm:w-full">
-        <ModalEditProfile />
->>>>>>> f143406 (Followers and Followings modal Added) */}
       </div>
     </div>
   );

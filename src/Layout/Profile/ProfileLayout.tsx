@@ -1,8 +1,15 @@
 import ModalNewPost from "@/components/Posts/ModalNewPost";
 import ProfileSidebar from "@/components/Profile/ProfileSidebar";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from "@/components/ui/card";
 import RahLogo from "@/assets/Images/rahLogo.svg";
-import { Menu } from "lucide-react";
+import SearchAndExplore from "@/components/Profile/SearchAndExplore";
+import ModalEditProfile from "@/components/Posts/ModalNewPost";
+import { HamburgerMenu } from "@/components/Profile/HamburgerMenu";
 
 interface Props {
   children: React.ReactNode;
@@ -17,7 +24,7 @@ export default function ProfileLayout({ children }: Props) {
         </div>
         <img src={RahLogo} className="w-20 h-auto rounded-3xl" />
 
-        <Menu className="sm:hidden" />
+        <HamburgerMenu />
       </CardHeader>
       <CardContent className="flex sm:flex-row flex-col justify-between h-11/12 gap-4">
         <div className=" basis-xs min-w-[20%] border h-full bg-[#FFFFFF] border-[#A5A5A5] rounded-3xl hidden sm:flex sm:flex-col">
@@ -28,6 +35,16 @@ export default function ProfileLayout({ children }: Props) {
 
         <div className="w-9/12 flex flex-col items mx-auto">{children}</div>
       </CardContent>
+      <CardFooter className="sm:hidden sticky w-full">
+        <div className=" bottom-2 mx-auto flex h-full relative w-8/12">
+          <div className="flex flex-row-reverse justify-between mx-auto w-full border border-[#A5A5A5] rounded-full shadow-2xl px-7">
+            <SearchAndExplore />
+          </div>
+          <div className="w-15 h-15 rounded-full absolute bottom-6 left-[calc(50%-1.875rem)]">
+            <ModalEditProfile />
+          </div>
+        </div>
+      </CardFooter>
     </Card>
   );
 }

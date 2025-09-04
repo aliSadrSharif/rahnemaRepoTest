@@ -108,7 +108,10 @@ export function ModalEditProfile() {
       <DialogTrigger className="w-full bg-primary rounded-full text-white sm:w-40 h-10">
         ویرایش پروفایل
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent
+        onInteractOutside={(e) => e.preventDefault()}
+        onEscapeKeyDown={(e) => e.preventDefault()}
+      >
         <form
           dir="rtl"
           onSubmit={handleSubmit(onSubmit)}

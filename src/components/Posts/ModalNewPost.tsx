@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { CirclePlus } from "lucide-react";
-import ProgressBar from "./ProgressBar";
+import ProgressBar from "./progressBar";
 import PhotoUploader from "./NewPostPhotoUploader";
 import NewPostCaption from "./NewPostCaption";
 import NewPostMention from "./NewPostMention";
@@ -44,8 +44,8 @@ export default function ModalEditProfile() {
           onSuccess: () => {
             toast.success("پست جدیدت ثبت شد", {
               style: {
-                backgroundColor: '#4CAF50',
-                color : "white"
+                backgroundColor: "#4CAF50",
+                color: "white",
               },
             });
             setStage(1);
@@ -65,18 +65,22 @@ export default function ModalEditProfile() {
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen} >
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button
           onClick={() => setOpen(true)}
           className="rounded-full w-full h-full"
         >
           <CirclePlus />
-          ایجاد پست جدید
+          <span className="hidden sm:flex">ایجاد پست جدید</span>
         </Button>
       </DialogTrigger>
 
-      <DialogContent className="w-full h-full sm:w-6/12 sm:h-8/12 flex flex-col">
+      <DialogContent
+        className="w-full h-full sm:w-6/12 sm:h-8/12 flex flex-col"
+        onInteractOutside={(e) => e.preventDefault()}
+        onEscapeKeyDown={(e) => e.preventDefault()}
+      >
         <DialogHeader className="h-5/12 flex justify-center items-center">
           <DialogTitle className="w-full h-full">
             <ProgressBar stage={stage} />
