@@ -12,7 +12,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useGetPost } from "@/Pages/Profile/api/useGetPost";
-import { PostCarousel } from "./PostCarousel";
+import { PostCarousel } from "../Posts/PostCarousel";
 export function ModalPost(props: { photoLink: string; postId: string }) {
   const { data } = useGetPost(props.postId);
 

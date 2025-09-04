@@ -4,16 +4,16 @@ import { NavLink } from "react-router-dom";
 
 export default function Navbar() {
   return (
-    <div className="flex flex-col h-full p-5 gap-4 ">
+    <>
       {elements.map((e) => (
         <NavLink
           key={e.route}
           to={e.route}
           className={({ isActive }) =>
             clsx(
-              "flex items-center gap-3 p-3 rounded-full transition",
+              "flex items-center border shadow-xl sm:shadow-none border-[#A5A5A5] sm:border-0 gap-3 p-3 rounded-full transition",
               isActive
-                ? "bg-background shadow-md"
+                ? "sm:bg-background bg-slate-200 shadow-md"
                 : "bg-none hover:bg-slate-100"
             )
           }
@@ -22,6 +22,6 @@ export default function Navbar() {
           {e.name}
         </NavLink>
       ))}
-    </div>
+    </>
   );
 }

@@ -1,7 +1,7 @@
 import blackTik from "../../assets/Images/blackTik.svg";
 import captionDot from "../../assets/Images/captionDot.svg";
 
-import { cn } from "@/Lib/Utils";
+import { cn } from "@/Lib/utils";
 import type { IProgressBar } from "@/Types/Profile";
 
 function ProgressBar({ stage }: IProgressBar) {

@@ -6,7 +6,7 @@ export interface ProfileInfo {
   lastName?: string;
   userBio?: string;
   followerCount?: string;
-  followeingCount?: string;
+  followingCount?: string;
   postCount?: string;
   isOwner: boolean;
 }

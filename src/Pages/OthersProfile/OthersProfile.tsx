@@ -6,8 +6,8 @@ import ProfileLayout from "@/Layout/Profile/ProfileLayout";
 import { useParams } from "react-router-dom";
 
 function OthersProfile() {
-  const params = useParams();
-  console.log(params);
+  const { usernameId } = useParams();
+  console.log(usernameId);
   const {
     data: userInfo,
     isError: ErrorInfo,
@@ -28,7 +28,7 @@ function OthersProfile() {
     lastName: "friend",
     userBio: " Hello i'm using CollegeGram",
     followerCount: "0",
-    followeingCount: "0",
+    followingCount: "0",
     postCount: "0",
   };
 
@@ -42,7 +42,7 @@ function OthersProfile() {
           lastName={profile.lastName}
           userBio={profile.userBio}
           followerCount={profile.followerCount}
-          followeingCount={profile.followeingCount}
+          followingCount={profile.followingCount}
           postCount={profile.postCount}
           isOwner={false}
         />

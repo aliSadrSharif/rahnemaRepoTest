@@ -1,5 +1,6 @@
 import { useGetUserPosts } from "@/Pages/Profile/api/useGetUserPosts";
 import { ModalPost } from "./ModalPost";
+
 function UserPosts() {
   const {
     data: userPosts,

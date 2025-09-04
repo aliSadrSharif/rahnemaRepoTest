@@ -18,7 +18,7 @@ function UserProfile() {
     lastName: "sadr",
     userBio: " Hello i'm using CollegeGram",
     followerCount: "0",
-    followeingCount: "0",
+    followingCount: "0",
     postCount: "0",
   };
 
@@ -31,7 +31,7 @@ function UserProfile() {
         lastName={profile.lastName}
         userBio={profile.userBio}
         followerCount={profile.followerCount}
-        followeingCount={profile.followeingCount}
+        followingCount={profile.followingCount}
         postCount={profile.postCount}
         isOwner={true}
       />
