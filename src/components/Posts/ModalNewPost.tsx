@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { CirclePlus } from "lucide-react";
-import ProgressBar from "./progressBar";
+import ProgressBar from "./ProgressBar";
 import PhotoUploader from "./NewPostPhotoUploader";
 import NewPostCaption from "./NewPostCaption";
 import NewPostMention from "./NewPostMention";

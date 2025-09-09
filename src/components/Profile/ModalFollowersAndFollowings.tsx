@@ -10,11 +10,20 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 
-import type { FollowerOrFollowing, UserSomeFields } from "@/Types/Profile";
-import profileExample from "../../Assets/Images/profileExample.svg";
+import type {
+  FollowerOrFollowing,
+  FollowersUsers,
+  FollowingsUsers,
+  UserSomeFields,
+} from "@/Types/Profile";
+import profileAvatar from "../../Assets/Images/profileAvatar.svg";
 import threeDots from "../../Assets/Images/threeDots.svg";
 import { useGetFollowings } from "../../Pages/Profile/api/useGetFollowings";
 import { useGetFollowers } from "../../Pages/Profile/api/useGetFollowers";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
+
 const ModalFollowersAndFollowings = ({
   followersOrFollowing,
   username,
@@ -22,66 +31,21 @@ const ModalFollowersAndFollowings = ({
   followersOrFollowing: FollowerOrFollowing;
   username: string;
 }) => {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [isOpen, setOpen] = useState<boolean>(false);
   const { data } =
     followersOrFollowing === "followers"
-      ? useGetFollowers(username)
-      : useGetFollowings(username);
+      ? useGetFollowers(username, isOpen)
+      : useGetFollowings(username, isOpen);
 
-  const users: UserSomeFields[] = [
-    {
-      profilePhoto: profileExample,
-      username: "متین دهقان",
-      followersCount: 170,
-    },
-    {
-      profilePhoto: profileExample,
-      username: "متین دهقان",
-      followersCount: 170,
-    },
-    {
-      profilePhoto: profileExample,
-      username: "متین دهقان",
-      followersCount: 170,
-    },
-    {
-      profilePhoto: profileExample,
-      username: "متین دهقان",
-      followersCount: 170,
-    },
-    {
-      profilePhoto: profileExample,
-      username: "متین دهقان",
-      followersCount: 170,
-    },
-    {
-      profilePhoto: profileExample,
-      username: "متین دهقان",
-      followersCount: 170,
-    },
-    {
-      profilePhoto: profileExample,
-      username: "متین دهقان",
-      followersCount: 170,
-    },
-    {
-      profilePhoto: profileExample,
-      username: "متین دهقان",
-      followersCount: 170,
-    },
-    {
-      profilePhoto: profileExample,
-      username: "متین دهقان",
-      followersCount: 170,
-    },
-    {
-      profilePhoto: profileExample,
-      username: "متین دهقان",
-      followersCount: 170,
-    },
-  ];
+  const users: UserSomeFields[] =
+    followersOrFollowing === "followers"
+      ? (data?.data as FollowersUsers)?.followers ?? []
+      : (data?.data as FollowingsUsers)?.followed ?? [];
 
   return (
-    <Dialog>
+    <Dialog onOpenChange={(open) => setOpen(open)}>
       <DialogTrigger asChild className="hover:cursor-pointer">
         <span>
           {followersOrFollowing === "followers" ? "دنبال کننده" : "دنبال شونده"}
@@ -102,20 +66,30 @@ const ModalFollowersAndFollowings = ({
             <div className="flex flex-col gap-4" key={index}>
               <div className="flex">
                 <div className="flex justify-end items-center">
-                  <img className="w-6 h-6" src={threeDots} alt="options" />
+                  <img
+                    className="w-6 h-6"
+                    src={threeDots}
+                    alt="options"
+                    onClick={() => {
+                      navigate(`/profile/${user.username}`);
+                      queryClient.invalidateQueries({
+                        queryKey: ["getUserInfo"],
+                      });
+                    }}
+                  />
                 </div>
                 <div className="flex flex-col w-full mr-2 gap-2">
                   <span className="[direction:rtl] text-[13px]/5 font-bold">
                     {user.username}
                   </span>
                   <span className="[direction:rtl] text-[11px]/5">
-                    {user.followersCount + " "}هزار دنبال کننده
+                    {user.followersCount + " "} دنبال کننده
                   </span>
                 </div>
-                <div className="flex justify-center items-center w-14">
-                  <img
-                    src={user.profilePhoto}
-                    className="rounded-[20px] w-14 h-14"
+                <div className="flex justify-center items-center w-14 ">
+                  <img ////inja bug darim
+                    src={user.profilePhoto ? user.profilePhoto : profileAvatar}
+                    className="rounded-full w-full  border border-gray-700 aspect-square"
                     alt="profile"
                   />
                 </div>

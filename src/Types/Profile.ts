@@ -5,8 +5,9 @@ export interface ProfileInfo {
   firstName?: string;
   lastName?: string;
   userBio?: string;
-  followerCount?: string;
-  followingCount?: string;
+  followersCount: string;
+  followingCount: string;
+  isFollowed: FollowStatus;
   postCount?: string;
   isOwner: boolean;
 }
@@ -37,7 +38,7 @@ export interface EditProfileResponse {
 
 export interface GetPost {
   firstImage: string;
-  postId: string;
+  id: string;
 }
 export interface GetPostsResponse {
   posts: GetPost[];
@@ -48,11 +49,16 @@ export interface IProgressBar {
 export type Stages = 1 | 2 | 3;
 
 export type FollowerOrFollowing = "followers" | "followings";
-export interface Users {
-  Users: UserSomeFields[];
+export interface FollowersUsers {
+  followers: UserSomeFields[];
+}
+export interface FollowingsUsers {
+  followed: UserSomeFields[];
 }
 export interface UserSomeFields {
   profilePhoto?: string;
   username: string;
   followersCount: number;
 }
+
+export type FollowStatus = "followed" | "myself" | "notFollowed";

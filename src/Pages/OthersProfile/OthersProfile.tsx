@@ -1,13 +1,10 @@
 import UserInfo from "@/components/Profile/UserInfo";
 import UserPosts from "@/components/Profile/UserPosts";
 import profilePhoto from "../../assets/Images/profileAvatar.svg";
-import { useGetUserInfo } from "../Profile/api/useGetUserInfo";
+import { useGetUserInfo } from "../../Pages/Profile/api/useGetUserInfo";
 import ProfileLayout from "@/Layout/Profile/ProfileLayout";
-import { useParams } from "react-router-dom";
 
 function OthersProfile() {
-  const { usernameId } = useParams();
-  console.log(usernameId);
   const {
     data: userInfo,
     isError: ErrorInfo,
@@ -27,9 +24,10 @@ function OthersProfile() {
     firstName: "my",
     lastName: "friend",
     userBio: " Hello i'm using CollegeGram",
-    followerCount: "0",
+    followersCount: "0",
     followingCount: "0",
     postCount: "0",
+    isFollowed: "notFollowed",
   };
 
   return (
@@ -41,9 +39,10 @@ function OthersProfile() {
           firstName={profile.firstName}
           lastName={profile.lastName}
           userBio={profile.userBio}
-          followerCount={profile.followerCount}
+          followersCount={profile.followersCount}
           followingCount={profile.followingCount}
           postCount={profile.postCount}
+          isFollowed={profile.isFollowed}
           isOwner={false}
         />
       </div>

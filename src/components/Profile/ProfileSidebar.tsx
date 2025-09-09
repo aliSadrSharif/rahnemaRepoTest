@@ -6,14 +6,15 @@ function ProfileSidebar() {
   const { data } = useGetUserInfo();
   const profile = data?.data;
   return (
-    <div className="flex flex-col h-full p-5 gap-4 ">
+    <div className="flex flex-col h-full p-5 gap-4  ">
       {profile?.profilePhoto && (
-        <div className="flex justify-center">
+        <div className="flex items-center gap-4 px-8 py-4">
           <img
             src={profile.profilePhoto}
             alt={profile.username}
-            className="w-20 h-20 rounded-full object-cover border"
+            className="w-1/4 aspect-square rounded-full object-cover border"
           />
+          <span className="text-base/6">{data?.data?.username}</span>
         </div>
       )}
       <Navbar />

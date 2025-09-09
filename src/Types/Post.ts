@@ -14,7 +14,7 @@ export interface GetPostResponse {
   postPhotos: string[];
   ownerProfilePhoto?: string;
   ownerUsername: string;
-  createdAt: Date;
+  created_at: Date;
   caption?: string;
   mentionedUsers?: string[];
   likeCount: number;

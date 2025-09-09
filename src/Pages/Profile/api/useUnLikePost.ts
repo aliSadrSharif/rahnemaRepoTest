@@ -6,7 +6,7 @@ const useUnLikePost = () => {
 
   return useMutation({
     mutationFn: async (postId: string) => {
-      await myAxios.post(`/api/posts/${postId}/unlike`);
+      await myAxios.post(`/dislike`, { postId: `${postId}` });
     },
 
     onMutate: async (postId: string) => {
