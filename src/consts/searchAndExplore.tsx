@@ -1,6 +1,7 @@
-import { PanelsTopLeft, Search } from "lucide-react";
+import { Search } from "lucide-react";
+import exploreIcon from "../Assets/Images/exploreNavIcon.svg";
 
 export const elements = [
-  { name: "اکسپلور", route: "/explore", icon: <PanelsTopLeft /> },
-  { name: "جستجو", route: "/search", icon: <Search /> },
+  { name: "اکسپلور", route: "/explore", icon: <img src={exploreIcon} /> },
+  { name: "جستجو", route: "/search", icon: <Search strokeWidth={3} /> },
 ];

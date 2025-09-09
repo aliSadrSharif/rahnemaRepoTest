@@ -10,10 +10,16 @@ import RahLogo from "@/assets/Images/rahLogo.svg";
 import SearchAndExplore from "@/components/Profile/SearchAndExplore";
 import ModalEditProfile from "@/components/Posts/ModalNewPost";
 import { HamburgerMenu } from "@/components/Profile/HamburgerMenu";
+import { Button } from "@/components/ui/button";
 
 interface Props {
   children: React.ReactNode;
 }
+
+const handleLogOut = () => {
+  localStorage.removeItem("accessToken");
+  window.location.reload();
+};
 
 export default function ProfileLayout({ children }: Props) {
   return (
@@ -21,6 +27,14 @@ export default function ProfileLayout({ children }: Props) {
       <CardHeader className="h-1/12 max-w-screen flex justify-between items-center border-b-2 border-[#A5A5A5] sm:border-none pb-4">
         <div className="basis-xs w-full h-full hidden sm:flex">
           <ModalNewPost />
+        </div>
+        <div className="basis-xs w-full h-full hidden sm:flex">
+          <Button
+            onClick={handleLogOut}
+            className="fixed bottom-0 left-0 px-5 py-2 bg-primary rounded-3xl text-white"
+          >
+            خروج
+          </Button>
         </div>
         <img src={RahLogo} className="w-20 h-auto rounded-3xl" />
 

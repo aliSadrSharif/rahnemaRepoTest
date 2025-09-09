@@ -5,16 +5,16 @@ export const useUnBookmark = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (postId: string) => {
-      await myAxios.post("/posts/unBookmark", postId);
+      await myAxios.post("/removeBookmark", { postId: `${postId}` });
     },
     onMutate: async (postId) => {
-      queryClient.cancelQueries({ queryKey: ["post", postId] });
+      await queryClient.cancelQueries({ queryKey: ["post", postId] });
       const previousPost = queryClient.getQueryData(["post", postId]);
       queryClient.setQueryData(["post", postId], (old: any) => ({
         ...old,
         data: {
           ...old.data,
-          bookmarkCount: old.data.bookmarkCount - 1,
+          bookmarkedCount: old.data.bookmarkedCount - 1,
           isBookmarked: false,
         },
       }));

@@ -7,10 +7,12 @@ import {
   Outlet,
 } from "react-router-dom";
 
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+
 import SignupAndLogin from "./Pages/SignupAndLogin/SignupAndLogin";
 import UserProfile from "./Pages/Profile/UserProfile";
 
-import { Toaster, toast } from "sonner";
+import { Toaster } from "sonner";
 import OthersProfile from "./Pages/OthersProfile/OthersProfile";
 
 export const queryClient = new QueryClient();
@@ -56,6 +58,7 @@ function App() {
           </Routes>
         </BrowserRouter>
       </div>
+      <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   );
 }

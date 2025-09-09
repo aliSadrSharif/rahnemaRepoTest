@@ -1,8 +1,8 @@
 import UserInfo from "@/components/Profile/UserInfo";
 import UserPosts from "@/components/Profile/UserPosts";
 import profilePhoto from "../../assets/Images/profileAvatar.svg";
-import { useGetUserInfo } from "../../Pages/Profile/api/useGetUserInfo";
 import ProfileLayout from "@/Layout/Profile/ProfileLayout";
+import { useGetUserInfo } from "./api/useGetUserInfo";
 
 function UserProfile() {
   const {
@@ -17,9 +17,10 @@ function UserProfile() {
     firstName: "ali",
     lastName: "sadr",
     userBio: " Hello i'm using CollegeGram",
-    followerCount: "0",
+    followersCount: "0",
     followingCount: "0",
     postCount: "0",
+    isFollowed : 'notFollowed'
   };
 
   return (
@@ -30,9 +31,10 @@ function UserProfile() {
         firstName={profile.firstName}
         lastName={profile.lastName}
         userBio={profile.userBio}
-        followerCount={profile.followerCount}
+        followersCount={profile.followersCount}
         followingCount={profile.followingCount}
         postCount={profile.postCount}
+        isFollowed={profile.isFollowed}
         isOwner={true}
       />
       <div className="border-b border-[#A5A5A5] my-7"></div>

@@ -11,14 +11,14 @@ export const useNewPost = () => {
       const formData = new FormData();
 
       postImages.forEach((file) => {
-        formData.append("postImages", file);
+        formData.append("postPhotos", file);
       });
 
       if (caption) {
         formData.append("caption", caption);
       }
       if (mention) {
-        formData.append("mention", mention);
+        formData.append("mentionedUsers", mention);
       }
 
       const res = await myAxios.post<APIResponse<NewPostResponse>>(
