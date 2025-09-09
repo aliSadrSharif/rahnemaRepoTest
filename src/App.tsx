@@ -14,6 +14,12 @@ import UserProfile from "./Pages/Profile/UserProfile";
 
 import { Toaster } from "sonner";
 import OthersProfile from "./Pages/OthersProfile/OthersProfile";
+import SavedPage from "./Pages/Saved/SavedPage";
+import MessagesPage from "./Pages/Messages/MessagesPage";
+import NotificationsPage from "./Pages/Notifications/NotificationsPage";
+import TaggedPage from "./Pages/Tagged/TaggedPage";
+import ExplorePage from "./Pages/Explore/ExplorePage";
+import SearchPage from "./Pages/Search/SearchPage";
 
 export const queryClient = new QueryClient();
 
@@ -37,11 +43,23 @@ function App() {
             <Route element={<PublicRoutes />}>
               <Route path="/" element={<SignupAndLogin />} />
               {/* <Route path="/dashboard" element={<UserProfile />} />
+              <Route path="/saved" element={<SavedPage />} />
+              <Route path="/messages" element={<MessagesPage />} />
+              <Route path="/notifications" element={<NotificationsPage />} />
+              <Route path="/tagged" element={<TaggedPage />} />
+              <Route path="/explore" element={<ExplorePage />} />
+              <Route path="/search" element={<SearchPage />} />
               <Route path="/profile/:usernameId" element={<OthersProfile />} /> */}
             </Route>
 
             <Route element={<PrivateRoutes />}>
               <Route path="/dashboard" element={<UserProfile />} />
+              <Route path="/saved" element={<SavedPage />} />
+              <Route path="/messages" element={<MessagesPage />} />
+              <Route path="/notifications" element={<NotificationsPage />} />
+              <Route path="/tagged" element={<TaggedPage />} />
+              <Route path="/explore" element={<ExplorePage />} />
+              <Route path="/search" element={<SearchPage />} />
               <Route path="/profile/:usernameId" element={<OthersProfile />} />
             </Route>
 
