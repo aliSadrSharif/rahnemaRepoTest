@@ -23,3 +23,14 @@ export interface GetPostResponse {
   isLiked: boolean;
   isBookmarked: boolean;
 }
+
+export interface EditPostRequest {
+  postId: string;
+  urls?: string[];
+  images: File[];
+  caption: string;
+  mentionedUsers: string;
+}
+export interface EditPostResponse {
+  data: {};
+}

@@ -11,7 +11,7 @@ export const useGetUserPosts = () => {
     queryFn: async () => {
       const res = await myAxios.post<APIResponse<GetPostsResponse>>(
         `/getposts`,
-        { requestedUsername: usernameId }
+        { requestUsername: usernameId }
       );
       return res.data;
     },

@@ -18,6 +18,7 @@ import { useBookmark } from "@/Pages/Profile/api/useBookmark";
 import { useUnBookmark } from "@/Pages/Profile/api/useUnBookmark";
 import { useGetPost } from "@/Pages/Profile/api/useGetPost";
 import profileAvatar from "../../Assets/Images/profileAvatar.svg";
+import ModalEditPost from "./ModalEditPost";
 export function PostInfo({
   postId,
   isOpen,
@@ -61,10 +62,7 @@ export function PostInfo({
               />
             </div>
             {post.isOwner && (
-              <button className=" rounded-[100px] bg-primary text-white flex  justify-center items-center px-4 gap-2 my-2">
-                <span>ویرایش پست</span>
-                <img src={pencil} />
-              </button>
+              <ModalEditPost postId={postId} />
             )}
           </div>
         </CardDescription>

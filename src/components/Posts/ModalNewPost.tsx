@@ -13,14 +13,14 @@ import ProgressBar from "./ProgressBar";
 import PhotoUploader from "./NewPostPhotoUploader";
 import NewPostCaption from "./NewPostCaption";
 import NewPostMention from "./NewPostMention";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { Stages } from "../../Types/Profile";
 import { useNewPost } from "../../Pages/Profile/api/useNewPost";
 import { useGetUserPosts } from "../../Pages/Profile/api/useGetUserPosts";
 import errorIcon from "../../assets/Images/errorIcon.svg";
 import { toast } from "sonner";
 
-export default function ModalEditProfile() {
+export default function ModalNewPost() {
   const [open, setOpen] = useState(false);
   const [stage, setStage] = useState<Stages>(1);
   const [images, setImages] = useState<File[]>([]);
