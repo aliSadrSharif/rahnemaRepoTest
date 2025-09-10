@@ -1,0 +1,19 @@
+# Node modules and build output
+node_modules
+dist
+
+# Vite cache
+.vite
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Git and editor config
+.git
+.gitignore
+.vscode
+
+# OS-specific files
+.DS_Store
+Thumbs.db
