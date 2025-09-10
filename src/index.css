@@ -122,35 +122,35 @@
   font-family: IRANSansBold;
   font-style: normal;
   font-weight: bold;
-  src: url("./assets/fonts/IRANSansWeb(FaNum)_Bold.woff2") format("woff2");
+  src: url("./assets/fonts/IRANSansWeb-FaNum_Bold.woff2") format("woff2");
 }
 
 @font-face {
   font-family: IRANSansMedium;
   font-style: normal;
   font-weight: 500;
-  src: url("./assets/fonts/IRANSansWeb(FaNum)_Medium.woff2") format("woff2");
+  src: url("./assets/fonts/IRANSansWeb-FaNum_Medium.woff2") format("woff2");
 }
 
 @font-face {
   font-family: IRANSansLight;
   font-style: normal;
   font-weight: 300;
-  src: url("./assets/fonts/IRANSansWeb(FaNum)_Light.woff2") format("woff2");
+  src: url("./assets/fonts/IRANSansWeb-FaNum_Light.woff2") format("woff2");
 }
 
 @font-face {
   font-family: IRANSansUltraLight;
   font-style: normal;
   font-weight: 200;
-  src: url("./assets/fonts/IRANSansWeb(FaNum)_UltraLight.woff2") format("woff2");
+  src: url("./assets/fonts/IRANSansWeb-FaNum_UltraLight.woff2") format("woff2");
 }
 
 @font-face {
   font-family: IRANSans;
   font-style: normal;
   font-weight: 400;
-  src: url("./assets/fonts/IRANSansWeb(FaNum).woff2") format("woff2");
+  src: url("./assets/fonts/IRANSansWeb-FaNum.woff2") format("woff2");
 }
 
 @font-face {
