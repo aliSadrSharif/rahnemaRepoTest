@@ -1,6 +1,6 @@
 import UserInfo from "@/components/Profile/UserInfo";
 import UserPosts from "@/components/Profile/UserPosts";
-import profilePhoto from "@/assets/Images/profileAvatar.svg";
+import profileAvatar from "@/assets/Images/profileAvatar.svg";
 import ProfileLayout from "@/Layout/Profile/ProfileLayout";
 import { useGetUserInfo } from "@/Pages/Profile/api/useGetUserInfo";
 
@@ -8,7 +8,7 @@ function UserProfile() {
   const { data: userInfo } = useGetUserInfo();
 
   const profile = userInfo?.data ?? {
-    profilePhoto: profilePhoto,
+    profilePhoto: profileAvatar,
     username: "userId",
     firstName: "ali",
     lastName: "sadr",
