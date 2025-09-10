@@ -1,6 +1,6 @@
 import React, { type SetStateAction } from "react";
-import remove from "../../assets/Images/removeUploadedPhoto.svg";
-import camera from "../../assets/Images/camera.svg";
+import remove from "@/assets/Images/removeUploadedPhoto.svg";
+import camera from "@/assets/Images/camera.svg";
 const EditPhotoUploader = ({
   setImages,
   images,
@@ -14,9 +14,6 @@ const EditPhotoUploader = ({
   url: string[];
   setUrl: React.Dispatch<SetStateAction<string[]>>;
 }) => {
-
-
-
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files) return;

@@ -1,6 +1,6 @@
 import React, { type SetStateAction } from "react";
-import remove from "../../assets/Images/removeUploadedPhoto.svg";
-import camera from "../../assets/Images/camera.svg";
+import remove from "@/assets/Images/removeUploadedPhoto.svg";
+import camera from "@/assets/Images/camera.svg";
 const PhotoUploader = ({
   setImages,
   images,

@@ -1,10 +1,10 @@
-import blackTik from "../../assets/Images/blackTik.svg";
-import captionDot from "../../assets/Images/captionDot.svg";
+import blackTik from "@/assets/Images/blackTik.svg";
+import captionDot from "@/assets/Images/captionDot.svg";
 
 import { cn } from "@/Lib/utils";
 import type { IProgressBar } from "@/Types/Profile";
 
-function ProgressBar({ stage }: IProgressBar) {
+export default function ProgressBar({ stage }: IProgressBar) {
   const stageNumber = stage % 4;
   return (
     <div className="w-full h-full flex items-center justify-center">
@@ -95,5 +95,3 @@ function ProgressBar({ stage }: IProgressBar) {
     </div>
   );
 }
-
-export default ProgressBar;

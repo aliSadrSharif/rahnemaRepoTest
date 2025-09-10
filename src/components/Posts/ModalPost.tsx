@@ -7,7 +7,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { useGetPost } from "../../Pages/Profile/api/useGetPost";
+import { useGetPost } from "@/Pages/Profile/api/useGetPost";
 import { PostCarousel } from "../Posts/PostCarousel";
 import PostInfo from "./PostInfo";
 import type { GetPostResponse } from "@/Types/Post";

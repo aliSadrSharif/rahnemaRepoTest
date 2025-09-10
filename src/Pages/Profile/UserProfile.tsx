@@ -1,8 +1,8 @@
 import UserInfo from "@/components/Profile/UserInfo";
 import UserPosts from "@/components/Profile/UserPosts";
-import profilePhoto from "../../assets/Images/profileAvatar.svg";
+import profilePhoto from "@/assets/Images/profileAvatar.svg";
 import ProfileLayout from "@/Layout/Profile/ProfileLayout";
-import { useGetUserInfo } from "./api/useGetUserInfo";
+import { useGetUserInfo } from "@/Pages/Profile/api/useGetUserInfo";
 
 function UserProfile() {
   const {
@@ -20,7 +20,7 @@ function UserProfile() {
     followersCount: "0",
     followingCount: "0",
     postCount: "0",
-    isFollowed : 'notFollowed'
+    isFollowed: "notFollowed",
   };
 
   return (

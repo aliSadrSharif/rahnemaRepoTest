@@ -9,17 +9,17 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Pencil } from "lucide-react";
-import ProgressBar from "./ProgressBar";
 import EditPhotoUploader from "./EditPostPhotoUploader";
 import NewPostCaption from "./NewPostCaption";
 import NewPostMention from "./NewPostMention";
 import { useEffect, useState } from "react";
-import type { Stages } from "../../Types/Profile";
-import { useGetUserPosts } from "../../Pages/Profile/api/useGetUserPosts";
-import errorIcon from "../../assets/Images/errorIcon.svg";
+import type { Stages } from "@/Types/Profile";
+import { useGetUserPosts } from "@/Pages/Profile/api/useGetUserPosts";
+import errorIcon from "@/assets/Images/errorIcon.svg";
 import { toast } from "sonner";
 import { useGetPost } from "@/Pages/Profile/api/useGetPost";
 import { useEditPost } from "@/Pages/Profile/api/useEditPost";
+import ProgressBar from "./ProgressBar";
 
 export default function ModalEditPost({ postId }: { postId: string }) {
   const { data, isSuccess } = useGetPost(postId, true);

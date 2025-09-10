@@ -1,6 +1,3 @@
-import * as React from "react";
-import code from "../../Assets/Images/1.jpg";
-import { Card, CardContent } from "@/components/ui/card";
 import { Expand } from "lucide-react";
 import {
   Carousel,

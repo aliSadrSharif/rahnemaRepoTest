@@ -1,6 +1,6 @@
 import { ModalEditProfile } from "./ModalEditProfile";
 import { useEffect, useState } from "react";
-import { Button } from "../ui/button";
+import { Button } from "@/components/ui/button";
 import type { FollowStatus, ProfileInfo } from "@/Types/Profile";
 import ModalFollowersAndFollowings from "./ModalFollowersAndFollowings";
 import { useFollow } from "@/Pages/Profile/api/useFollow";

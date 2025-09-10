@@ -16,10 +16,10 @@ import type {
   FollowingsUsers,
   UserSomeFields,
 } from "@/Types/Profile";
-import profileAvatar from "../../Assets/Images/profileAvatar.svg";
-import threeDots from "../../Assets/Images/threeDots.svg";
-import { useGetFollowings } from "../../Pages/Profile/api/useGetFollowings";
-import { useGetFollowers } from "../../Pages/Profile/api/useGetFollowers";
+import profileAvatar from "@/Assets/Images/profileAvatar.svg";
+import threeDots from "@/Assets/Images/threeDots.svg";
+import { useGetFollowings } from "@/Pages/Profile/api/useGetFollowings";
+import { useGetFollowers } from "@/Pages/Profile/api/useGetFollowers";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";

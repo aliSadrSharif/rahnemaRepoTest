@@ -1,4 +1,4 @@
-import { useGetUserPosts } from "../../Pages/Profile/api/useGetUserPosts";
+import { useGetUserPosts } from "@/Pages/Profile/api/useGetUserPosts";
 import { ModalPost } from "../Posts/ModalPost";
 function UserPosts() {
   const { data: userPosts } = useGetUserPosts();

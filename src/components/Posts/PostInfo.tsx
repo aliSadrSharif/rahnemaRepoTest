@@ -1,23 +1,19 @@
-import React from "react";
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Bookmark } from "lucide-react";
 import { Heart } from "lucide-react";
-import pencil from "../../Assets/Images/pencil.svg";
 import { Link } from "react-router-dom";
-import { useLikePost } from "../../Pages/Profile/api/useLikePost";
-import useUnLikePost from "../../Pages/Profile/api/useUnLikePost";
+import { useLikePost } from "@/Pages/Profile/api/useLikePost";
+import useUnLikePost from "@/Pages/Profile/api/useUnLikePost";
 import { useBookmark } from "@/Pages/Profile/api/useBookmark";
 import { useUnBookmark } from "@/Pages/Profile/api/useUnBookmark";
 import { useGetPost } from "@/Pages/Profile/api/useGetPost";
-import profileAvatar from "../../Assets/Images/profileAvatar.svg";
+import profileAvatar from "@/Assets/Images/profileAvatar.svg";
 import ModalEditPost from "./ModalEditPost";
 export function PostInfo({
   postId,
@@ -61,9 +57,7 @@ export function PostInfo({
                 }
               />
             </div>
-            {post.isOwner && (
-              <ModalEditPost postId={postId} />
-            )}
+            {post.isOwner && <ModalEditPost postId={postId} />}
           </div>
         </CardDescription>
       </CardHeader>

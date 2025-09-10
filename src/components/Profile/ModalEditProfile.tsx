@@ -19,8 +19,8 @@ import clsx from "clsx";
 import errorIcon from "@/assets/Images/errorIcon.svg";
 import { schema } from "@/Types/ModalEditProfile";
 import type { FormValues } from "@/Types/ModalEditProfile";
-import { useEditProfile } from "../../Pages/Profile/api/useEditProfile";
-import { useGetUserInfo } from "../../Pages/Profile/api/useGetUserInfo";
+import { useEditProfile } from "@/Pages/Profile/api/useEditProfile";
+import { useGetUserInfo } from "@/Pages/Profile/api/useGetUserInfo";
 import { toast } from "sonner";
 
 export function ModalEditProfile() {

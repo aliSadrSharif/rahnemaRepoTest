@@ -1,4 +1,4 @@
-import arrowBack from "../../assets/Images/arrow.svg";
+import arrowBack from "@/assets/Images/arrow.svg";
 function ForgetAndRegister() {
   return (
     <div className="flex flex-col gap-4 -mb-3 ">

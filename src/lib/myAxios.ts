@@ -1,5 +1,5 @@
 import axios from "axios";
-import { API_URL } from "@/Config/Api_url";
+import { API_URL } from "@/Config/API_Url";
 // import { useNavigate } from "react-router-dom";
 // const navigate = useNavigate();
 export const myAxios = axios.create({

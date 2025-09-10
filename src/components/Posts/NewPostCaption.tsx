@@ -1,6 +1,6 @@
 import React, { useState, type SetStateAction } from "react";
 import EmojiPicker from "emoji-picker-react";
-import addEmoji from "../../assets/Images/addEmoji.svg";
+import addEmoji from "@/assets/Images/addEmoji.svg";
 
 function NewPostCaption({
   caption,
