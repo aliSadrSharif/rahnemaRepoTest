@@ -1,5 +1,5 @@
 # Stage 1: Build the Vite app
-FROM node:18-alpine AS builder
+FROM node:20-alpine AS builder
 
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
