@@ -5,11 +5,7 @@ import ProfileLayout from "@/Layout/Profile/ProfileLayout";
 import { useGetUserInfo } from "@/Pages/Profile/api/useGetUserInfo";
 
 function UserProfile() {
-  const {
-    data: userInfo,
-    isError: ErrorInfo,
-    isSuccess: SuccessInfo,
-  } = useGetUserInfo();
+  const { data: userInfo } = useGetUserInfo();
 
   const profile = userInfo?.data ?? {
     profilePhoto: profilePhoto,

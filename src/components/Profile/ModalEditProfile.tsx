@@ -32,11 +32,7 @@ export function ModalEditProfile() {
   const [savedOnce, setSavedOnce] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const {
-    data: userInfo,
-    isError: ErrorInfo,
-    isSuccess: SuccessInfo,
-  } = useGetUserInfo();
+  const { data: userInfo } = useGetUserInfo();
 
   const {
     register,
@@ -76,7 +72,7 @@ export function ModalEditProfile() {
     return () => URL.revokeObjectURL(url);
   }, [profilePhoto]);
 
-  const { data, isError, isSuccess, mutate } = useEditProfile();
+  const { isError, mutate } = useEditProfile();
 
   if (isError) {
     toast.error(" ویرایش پروفایل موفقیت آمیز نبود", {

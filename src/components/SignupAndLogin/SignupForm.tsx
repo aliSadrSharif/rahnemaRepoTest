@@ -29,19 +29,13 @@ export default function SignupForm() {
     mode: "onChange",
   });
 
-  const {
-    data,
-    isError,
-    isPending,
-    isSuccess,
-    mutate: signUp,
-  } = useSignupRequest();
+  const { mutate: signUp } = useSignupRequest();
 
   const onSubmit: SubmitHandler<FormFields> = (data) => {
     signUp(
       { username: data.username, email: data.email, password: data.password },
       {
-        onSuccess: (response) => {
+        onSuccess: () => {
           toast.success("اکانت شما با موفقیت ساخته شد", {
             style: {
               backgroundColor: "#4CAF50", // Green

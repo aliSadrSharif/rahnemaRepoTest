@@ -20,13 +20,13 @@ function LoginForm() {
     register,
     handleSubmit,
     setError,
-    formState: { errors, isValid },
+    formState: { errors },
   } = useForm<FormFields>({
     resolver: zodResolver(schema),
     mode: "onBlur",
   });
 
-  const { data, isError, isSuccess, mutate: loginApi } = useLoginApi();
+  const { isError, mutate: loginApi } = useLoginApi();
 
   const onSubmit: SubmitHandler<FormFields> = (data) => {
     loginApi(
